@@ -1,8 +1,11 @@
 # Shotyo AI 🇧🇩
 
-**Simplifying tender readiness for small suppliers in Bangladesh.**
+**Developed by Team ThinkTank**  
+*Making tender readiness simpler for small suppliers in Bangladesh.*
 
 Shotyo AI is a proposed tender-readiness and document compliance assistant designed to help small suppliers and businesses in Bangladesh understand tender requirements, identify missing documents, and assess their bid readiness through a simple, accessible interface.
+
+Developed for the **Aethermind 2026 National Innovation Challenge**.
 
 ## 🎯 The Problem
 
@@ -54,6 +57,7 @@ This repository contains the Round 1 static frontend prototype.
 For demonstration purposes, the application uses simulated tender information and client-side interactions.
 
 **The current version does not perform:**
+
 - Real AI-powered document analysis.
 - Actual PDF text extraction or OCR.
 - Verification of document authenticity.
@@ -78,6 +82,12 @@ Shotyo AI aligns with **UN Sustainable Development Goal 9: Industry, Innovation 
 
 By simplifying tender preparation, Shotyo AI aims to help small suppliers participate more effectively in procurement opportunities.
 
+## 👥 Our Team
+
+**Team ThinkTank**
+
+Developed for the **Aethermind 2026 National Innovation Challenge**.
+
 ## 📂 Running Locally
 
 1. Clone this repository:
@@ -87,7 +97,6 @@ By simplifying tender preparation, Shotyo AI aims to help small suppliers partic
    ```
 
 2. Open the project folder.
-
 3. Open `index.html` in your web browser.
 
 No installation or build process is required.
@@ -99,3 +108,5 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ---
 
 **Shotyo AI — Making tender readiness simpler for everyone.**
+
+*An innovation by Team ThinkTank.*
