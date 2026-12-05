@@ -16,9 +16,9 @@
       --border: #DCE5EE;
       --border-strong: #B9C8D9;
 
-      --text: #142B4A;
-      --text-muted: #42556E;
-      --text-subtle: #576C86;
+      --text: #203042;
+      --text-muted: #5D6F82;
+      --text-subtle: #4A5D73;
 
       --primary: #142B4A;
       --primary-hover: #0F213B;
@@ -28,6 +28,7 @@
       --secondary: #0F766E;
       --secondary-hover: #0D645D;
       --secondary-ink: #0F766E;
+      --secondary-highlight: #56C2B8;
       --secondary-tint: #ECF6F5;
       --secondary-border: #B3DAD6;
 
@@ -86,6 +87,10 @@
       --red-text: #FCA5A5;
       --red-border: #991B1B;
       --error-focus-border: #F87171;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     *, *::before, *::after {
@@ -655,7 +660,7 @@
     }
 
     .hero-band .band-inner {
-      padding: 48px 16px 56px;
+      padding: 40px 16px 48px;
     }
 
     .hero-grid {
@@ -668,14 +673,57 @@
     .hero-copy .page-heading {
       color: #ffffff;
       font-size: 2rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-subtitle {
-      margin: 0 0 26px;
+      margin: 0 0 22px;
       max-width: 560px;
       font-size: 1.0625rem;
-      color: #D5E0EC;
+      color: #DCE5EE;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-hero-secondary {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-hero-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: #ffffff;
+    }
+
+    .hero-band a:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .hero-disclosure {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #56C2B8;
     }
 
     .hero-preview-card {
@@ -765,6 +813,40 @@
       background-color: #0E1C30;
     }
 
+    .section-header {
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+
+    .section-header .section-heading {
+      margin-bottom: 10px;
+    }
+
+    .section-intro {
+      margin: 0;
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+    }
+
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--secondary-tint);
+      border: 1px solid var(--secondary-border);
+      color: var(--secondary-ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: 1fr;
@@ -782,6 +864,8 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 22px;
+      display: flex;
+      flex-direction: column;
       transition: border-color 150ms ease;
     }
 
@@ -809,6 +893,110 @@
       margin: 0;
       font-size: 0.9375rem;
       color: var(--text-muted);
+    }
+
+    .section-takeaway {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--secondary-tint);
+      border: 1px solid var(--secondary-border);
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .section-disclaimer {
+      margin: 18px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+    }
+
+    /* Research cards */
+    .source-footer {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .source-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .source-link {
+      color: var(--secondary-ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    .source-link:focus-visible {
+      outline: 2px solid var(--secondary-ink);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Connected How-It-Works Workflow */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      position: relative;
+    }
+
+    .workflow-step {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    .band-white .workflow-step {
+      background-color: var(--bg);
+    }
+
+    html[data-theme="dark"] .workflow-step {
+      background-color: var(--surface);
+    }
+
+    .workflow-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .workflow-step .step-badge {
+      margin-bottom: 0;
+    }
+
+    .workflow-arrow {
+      color: var(--secondary-ink);
+      font-size: 1rem;
+      font-weight: 700;
+      transform: rotate(90deg);
+      display: inline-flex;
+    }
+
+    .workflow-step:last-child .workflow-arrow {
+      display: none;
     }
 
     .step-badge {
@@ -842,35 +1030,231 @@
       margin-bottom: 12px;
     }
 
+    /* Business Model & Roadmap lists */
+    .bullet-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--secondary-ink);
+    }
+
+    .bullet-list.is-muted li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--text-subtle);
+      width: 8px;
+      height: 8px;
+      top: 8px;
+    }
+
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .phase-badge.is-current {
+      background-color: var(--secondary-tint);
+      color: var(--secondary-ink);
+      border: 1px solid var(--secondary-border);
+    }
+
+    .phase-badge.is-planned {
+      background-color: var(--surface-alt);
+      color: var(--text-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .opportunity-note {
+      margin-top: 18px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    html[data-theme="dark"] .opportunity-note {
+      background-color: var(--surface);
+      border-left-color: var(--secondary-ink);
+    }
+
+    /* SDG Section */
     .sdg-box {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--secondary);
       border-radius: var(--radius-md);
       padding: 26px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sdg-emblem {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 240px;
+    }
+
+    .sdg-num {
+      font-size: 2rem;
+      line-height: 1;
+      font-weight: 700;
+      color: #56C2B8;
+    }
+
+    .sdg-emblem-text {
+      font-size: 0.8125rem;
+      line-height: 1.3;
+      font-weight: 600;
+      color: #F4F7FA;
+    }
+
+    .sdg-target-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--secondary-tint);
+      border: 1px solid var(--secondary-border);
+      color: var(--secondary-ink);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .sdg-box .section-heading {
       margin-bottom: 10px;
     }
 
-    .honest-note {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
+    .sdg-qual {
+      margin: 12px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
     }
 
-    html[data-theme="dark"] .honest-note {
-      background-color: var(--surface);
+    /* Trust & Transparency Section */
+    .trust-statement {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 20px;
+    }
+
+    html[data-theme="dark"] .trust-statement {
+      border-left-color: var(--secondary-ink);
+    }
+
+    .readiness-disclaimer {
+      margin: 12px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer-band {
+      background-color: var(--surface-alt);
+      border-top: 1px solid var(--border);
+    }
+
+    html[data-theme="dark"] .site-footer-band {
+      background-color: #08111E;
+    }
+
+    .site-footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-name {
+      margin: 0 0 6px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer-tagline {
+      margin: 0 0 10px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      max-width: 440px;
+    }
+
+    .footer-meta {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+    }
+
+    .footer-link {
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 4px 0;
+    }
+
+    .footer-link:hover {
+      color: var(--secondary-ink);
+      text-decoration: underline;
+    }
+
+    .footer-link:focus-visible {
+      outline: 2px solid var(--secondary-ink);
+      outline-offset: 2px;
+      border-radius: 4px;
     }
 
     .landing-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
+      padding-top: 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1533,7 +1917,7 @@
       }
 
       .hero-band .band-inner {
-        padding: 64px 24px 72px;
+        padding: 52px 24px 56px;
       }
 
       .hero-copy .page-heading,
@@ -1545,12 +1929,30 @@
         font-size: 2.125rem;
       }
 
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .grid-3 {
         grid-template-columns: repeat(3, 1fr);
       }
 
       .grid-4 {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sdg-box {
+        grid-template-columns: auto 1fr;
+        gap: 24px;
+      }
+
+      .site-footer-top {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+      }
+
+      .footer-nav {
+        justify-content: flex-end;
       }
 
       .drop-zone {
@@ -1584,6 +1986,14 @@
 
       .grid-4 {
         grid-template-columns: repeat(4, 1fr);
+      }
+
+      .workflow-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .workflow-arrow {
+        transform: rotate(0deg);
       }
 
       .review-layout {
@@ -1720,19 +2130,26 @@
 
   <!-- SCREEN 0: LANDING -->
   <main id="screen0" class="screen">
-    <section class="hero-band">
+    <!-- 1. HERO -->
+    <section id="homeSection" class="hero-band">
       <div class="band-inner">
         <div class="hero-grid">
           <div class="hero-copy">
-            <h1 class="page-heading" tabindex="-1" data-i18n="heroHeadline">Check your tender paperwork before you submit</h1>
-            <p class="hero-subtitle" data-i18n="heroSubtitle">Small suppliers in Bangladesh often lose valid bids over a single missing certificate or misread deadline.</p>
-            <button type="button" id="heroDemoBtn" class="btn-demo btn-demo-lg">
-              <span data-i18n="tryFreeDemo">Try free demo</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </button>
+            <h1 class="page-heading" tabindex="-1" data-i18n="heroHeadline">Prepare for tenders with greater clarity.</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">Shotyo AI helps small suppliers in Bangladesh organise tender requirements, identify potentially missing documents and understand what they need to prepare before submission.</p>
+
+            <div class="hero-actions">
+              <button type="button" id="heroDemoBtn" class="btn-demo btn-demo-lg">
+                <span data-i18n="tryFreeDemo">Try the free demo</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+              <a href="#howItWorksSection" id="heroHowBtn" class="btn-hero-secondary" data-i18n="heroSecondaryCta">How it works</a>
+            </div>
+
+            <p class="hero-disclosure" data-i18n="heroDisclosure">Interactive prototype • Sample tender data • English &amp; Bangla</p>
           </div>
 
           <aside class="hero-preview-card" aria-label="Sample checklist preview" data-i18n-aria="heroPreviewAria">
@@ -1762,156 +2179,380 @@
       </div>
     </section>
 
-    <section class="band-white">
+    <!-- 2. PROBLEM -->
+    <section id="problemSection" class="band-white">
       <div class="band-inner">
-        <h2 class="section-heading" data-i18n="problemHeading">The problem</h2>
-        <div class="grid-3">
-          <div class="landing-card">
-            <h3 class="card-title" data-i18n="prob1Title">Dense tender notices</h3>
-            <p class="card-body" data-i18n="prob1Body">Key dates, bid security amounts, and attachment lists are buried across long Bangla and English pages.</p>
-          </div>
-          <div class="landing-card">
-            <h3 class="card-title" data-i18n="prob2Title">Last-minute manual checks</h3>
-            <p class="card-body" data-i18n="prob2Body">Small teams check Trade Licence, TIN, VAT, and experience letters by hand right before the deadline.</p>
-          </div>
-          <div class="landing-card">
-            <h3 class="card-title" data-i18n="prob3Title">Bids rejected on paperwork</h3>
-            <p class="card-body" data-i18n="prob3Body">One missing or unreadable attachment can disqualify an otherwise competitive supplier bid.</p>
-          </div>
+        <div class="section-header">
+          <h2 class="section-heading" data-i18n="problemHeading">Why tender preparation can be challenging</h2>
+          <p class="section-intro" data-i18n="problemIntro">Preparing a tender involves more than submitting a form. Suppliers must understand the requirements of a specific procurement opportunity and organise the supporting documents needed for submission.</p>
         </div>
+
+        <div class="grid-3">
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="prob1Title">Understanding tender requirements</h3>
+            <p class="card-body" data-i18n="prob1Body">Tender documents can contain multiple instructions, eligibility conditions and supporting-document requirements. Suppliers must identify which requirements apply to their specific tender.</p>
+          </article>
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="prob2Title">Keeping documents organised</h3>
+            <p class="card-body" data-i18n="prob2Body">Suppliers may need to maintain several business and supporting documents, including trade licences, tax certificates, VAT documents and authorisation records, depending on the tender.</p>
+          </article>
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="prob3Title">Knowing what is still missing</h3>
+            <p class="card-body" data-i18n="prob3Body">Without an organised checklist, it can be difficult to track which requirements have been addressed and which items still need attention.</p>
+          </article>
+        </div>
+
+        <div class="section-takeaway" data-i18n="problemTakeaway">Shotyo AI aims to turn complex tender requirements into a clearer, more manageable preparation checklist.</div>
       </div>
     </section>
 
-    <section class="band-teal-light">
+    <!-- 3. RESEARCH AND CREDIBILITY -->
+    <section id="researchSection" class="band-teal-light">
       <div class="band-inner">
-        <h2 class="section-heading" data-i18n="howItWorksHeading">How it works</h2>
+        <div class="section-header">
+          <h2 class="section-heading" data-i18n="researchHeading">Built around real procurement requirements</h2>
+          <p class="section-intro" data-i18n="researchIntro">Bangladesh's public procurement ecosystem involves structured registration requirements and different standard tender documents for different procurement categories.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="res1Title">Multiple supporting documents</h3>
+            <p class="card-body" data-i18n="res1Body">The Bangladesh e-GP portal lists documents such as trade licences, TIN certificates, VAT certificates, authorisation letters and identity documents for national tenderer registration, subject to applicable requirements.</p>
+            <div class="source-footer">
+              <span class="source-label" data-i18n="res1SourceLabel">Official e-GP documentation</span>
+              <a class="source-link" href="https://www.eprocure.gov.bd/MandRegDoc.jsp?lang=en_US" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="res1SourceText">e-GP Mandatory Registration Documents</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="res2Title">Different tender document types</h3>
+            <p class="card-body" data-i18n="res2Body">The Bangladesh Public Procurement Authority publishes standard tender documents for goods, works and services, reflecting different procurement methods and requirements.</p>
+            <div class="source-footer">
+              <span class="source-label" data-i18n="res2SourceLabel">Public procurement standard templates</span>
+              <a class="source-link" href="https://bppa.gov.bd/standard-documents/online-standard-tender-document.html" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="res2SourceText">BPPA Standard Tender Documents</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="res3Title">Procurement information challenges</h3>
+            <p class="card-body" data-i18n="res3Body">Public procurement research has identified opportunities to improve information extraction, reporting and tracking within procurement systems.</p>
+            <div class="source-footer">
+              <span class="source-label" data-i18n="res3SourceLabel">Public procurement system assessment</span>
+              <a class="source-link" href="https://documents.worldbank.org/curated/en/950811591599744079/pdf/Assessment-of-Bangladesh-Public-Procurement-System.pdf" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="res3SourceText">World Bank Bangladesh Procurement Assessment (PDF)</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-disclaimer" data-i18n="researchDisclaimer">These sources establish procurement requirements and broader information-management challenges. They do not constitute a completed survey of Shotyo AI's target customers.</p>
+      </div>
+    </section>
+
+    <!-- 4. TARGET CUSTOMER -->
+    <section id="audienceSection" class="band-white">
+      <div class="band-inner">
+        <div class="section-header">
+          <h2 class="section-heading" data-i18n="audienceHeading">Designed for smaller suppliers</h2>
+          <p class="section-intro" data-i18n="audienceIntro">Shotyo AI focuses on businesses that need practical guidance when preparing tender documentation but may not have dedicated tender-management teams.</p>
+        </div>
+
         <div class="grid-4">
-          <div class="landing-card">
-            <div class="step-badge" data-i18n="num1">1</div>
-            <h3 class="card-title" data-i18n="stepUpload">Upload</h3>
-            <p class="card-body" data-i18n="how1Body">Add a tender PDF or a clear photo of the notice.</p>
-          </div>
-          <div class="landing-card">
-            <div class="step-badge" data-i18n="num2">2</div>
-            <h3 class="card-title" data-i18n="stepReview">Review</h3>
-            <p class="card-body" data-i18n="how2Body">Check extracted requirements and edit any uncertain field.</p>
-          </div>
-          <div class="landing-card">
-            <div class="step-badge" data-i18n="num3">3</div>
-            <h3 class="card-title" data-i18n="stepChecklist">Checklist</h3>
-            <p class="card-body" data-i18n="how3Body">See which certificates are found, unsure, or missing.</p>
-          </div>
-          <div class="landing-card">
-            <div class="step-badge" data-i18n="num4">4</div>
-            <h3 class="card-title" data-i18n="stepReport">Report</h3>
-            <p class="card-body" data-i18n="how4Body">Get a clear readiness summary before you submit.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band-white">
-      <div class="band-inner">
-        <h2 class="section-heading" data-i18n="featuresHeading">Features</h2>
-        <div class="grid-3">
-          <div class="landing-card">
+          <article class="landing-card">
             <div class="feature-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="9 15 11 17 15 13" />
               </svg>
             </div>
-            <h3 class="card-title" data-i18n="feat1Title">Document reading</h3>
-            <p class="card-body" data-i18n="feat1Body">Reads tender notices in Bangla or English quickly.</p>
-          </div>
+            <h3 class="card-title" data-i18n="aud1Title">First-time bidders</h3>
+            <p class="card-body" data-i18n="aud1Body">Suppliers entering public or institutional bidding who need a clear checklist of standard documentation.</p>
+          </article>
 
-          <div class="landing-card">
+          <article class="landing-card">
             <div class="feature-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 11 12 14 22 4" />
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
               </svg>
             </div>
-            <h3 class="card-title" data-i18n="feat2Title">Key details extraction</h3>
-            <p class="card-body" data-i18n="feat2Body">Pulls Tender ID, procuring entity, deadline, amount, and bid security.</p>
-          </div>
+            <h3 class="card-title" data-i18n="aud2Title">Owner-managed businesses</h3>
+            <p class="card-body" data-i18n="aud2Body">Founders and small teams preparing bids alongside daily operations without dedicated tender specialists.</p>
+          </article>
 
-          <div class="landing-card">
+          <article class="landing-card">
             <div class="feature-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="8" y1="6" x2="21" y2="6" />
-                <line x1="8" y1="12" x2="21" y2="12" />
-                <line x1="8" y1="18" x2="21" y2="18" />
-                <line x1="3" y1="6" x2="3.01" y2="6" />
-                <line x1="3" y1="12" x2="3.01" y2="12" />
-                <line x1="3" y1="18" x2="3.01" y2="18" />
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
               </svg>
             </div>
-            <h3 class="card-title" data-i18n="feat3Title">Checklist check</h3>
-            <p class="card-body" data-i18n="feat3Body">Checks your paperwork against required supplier documents.</p>
-          </div>
+            <h3 class="card-title" data-i18n="aud3Title">Small goods suppliers</h3>
+            <p class="card-body" data-i18n="aud3Body">Businesses bidding on equipment, material or product supply contracts across different procuring entities.</p>
+          </article>
 
-          <div class="landing-card">
+          <article class="landing-card">
             <div class="feature-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
               </svg>
             </div>
-            <h3 class="card-title" data-i18n="feat4Title">Confidence highlights</h3>
-            <p class="card-body" data-i18n="feat4Body">Marks uncertain values so you can review and edit them.</p>
-          </div>
-
-          <div class="landing-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat5Title">Photo capture planned</h3>
-            <p class="card-body" data-i18n="feat5Body">Phone camera capture with blur warnings planned for field suppliers.</p>
-          </div>
-
-          <div class="landing-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat6Title">Report download</h3>
-            <p class="card-body" data-i18n="feat6Body">Builds a simple action summary listing every gap before submission.</p>
-          </div>
+            <h3 class="card-title" data-i18n="aud4Title">Small service providers</h3>
+            <p class="card-body" data-i18n="aud4Body">Service firms and local contractors organising tax, VAT, authorisation and experience records before submission.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="band-teal-light">
+    <!-- 5. HOW IT WORKS -->
+    <section id="howItWorksSection" class="band-teal-light">
+      <div class="band-inner">
+        <div class="section-header">
+          <h2 class="section-heading" data-i18n="howItWorksHeading">From tender notice to organised checklist</h2>
+          <p class="section-intro" data-i18n="howItWorksNote">In this Round 1 prototype, the reading step simulates extraction using sample tender data.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <div class="workflow-step-head">
+              <span class="step-badge" data-i18n="num1">1</span>
+              <span class="workflow-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3 class="card-title" data-i18n="how1Title">Add tender</h3>
+            <p class="card-body" data-i18n="how1Body">Select a sample tender or add a supported file to explore the prototype.</p>
+          </article>
+
+          <article class="workflow-step">
+            <div class="workflow-step-head">
+              <span class="step-badge" data-i18n="num2">2</span>
+              <span class="workflow-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3 class="card-title" data-i18n="how2Title">Review details</h3>
+            <p class="card-body" data-i18n="how2Body">Review the tender information and confirm the details shown in the prototype.</p>
+          </article>
+
+          <article class="workflow-step">
+            <div class="workflow-step-head">
+              <span class="step-badge" data-i18n="num3">3</span>
+              <span class="workflow-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3 class="card-title" data-i18n="how3Title">Check documents</h3>
+            <p class="card-body" data-i18n="how3Body">Use Found, Unsure and Missing to organise your document-preparation status.</p>
+          </article>
+
+          <article class="workflow-step">
+            <div class="workflow-step-head">
+              <span class="step-badge" data-i18n="num4">4</span>
+              <span class="workflow-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3 class="card-title" data-i18n="how4Title">Get a report</h3>
+            <p class="card-body" data-i18n="how4Body">View your readiness summary and identify the items requiring further attention.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BUSINESS MODEL -->
+    <section id="businessModelSection" class="band-white">
+      <div class="band-inner">
+        <div class="section-header">
+          <span class="eyebrow-tag" data-i18n="bizBadge">Business model under validation</span>
+          <h2 class="section-heading" data-i18n="bizHeading">A flexible model for different supplier needs</h2>
+          <p class="section-intro" data-i18n="bizIntro">Shotyo AI is exploring a freemium model complemented by pay-per-tender access and recurring subscriptions.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="biz1Title">Free Starter</h3>
+            <ul class="bullet-list">
+              <li data-i18n="biz1Item1">Basic checklist experience</li>
+              <li data-i18n="biz1Item2">Limited tender reviews</li>
+              <li data-i18n="biz1Item3">Basic readiness summary</li>
+            </ul>
+          </article>
+
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="biz2Title">Pay Per Tender</h3>
+            <ul class="bullet-list">
+              <li data-i18n="biz2Item1">One-time payment for an individual tender review</li>
+              <li data-i18n="biz2Item2">Detailed checklist</li>
+              <li data-i18n="biz2Item3">Downloadable report</li>
+            </ul>
+          </article>
+
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="biz3Title">Professional Subscription</h3>
+            <ul class="bullet-list">
+              <li data-i18n="biz3Item1">Multiple tender reviews</li>
+              <li data-i18n="biz3Item2">Saved workspaces</li>
+              <li data-i18n="biz3Item3">Organised document records</li>
+              <li data-i18n="biz3Item4">Detailed reporting</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="opportunity-note" data-i18n="bizFuture">Future opportunity: Business and institutional access for supplier associations, training providers and organisations supporting smaller businesses.</div>
+      </div>
+    </section>
+
+    <!-- 7. TECHNICAL ROADMAP -->
+    <section id="roadmapSection" class="band-teal-light">
+      <div class="band-inner">
+        <div class="section-header">
+          <h2 class="section-heading" data-i18n="roadHeading">Designed to grow in stages</h2>
+          <p class="section-intro" data-i18n="roadIntro">Shotyo AI separates the current interactive Round 1 frontend prototype from planned document-processing and workspace capabilities.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="landing-card">
+            <span class="phase-badge is-current" data-i18n="road1Badge">Current prototype</span>
+            <h3 class="card-title" data-i18n="road1Title">Phase 1 — Current Round 1 Prototype</h3>
+            <ul class="bullet-list">
+              <li data-i18n="road1Item1">Bilingual interface</li>
+              <li data-i18n="road1Item2">Guided checklist</li>
+              <li data-i18n="road1Item3">Sample tender data</li>
+              <li data-i18n="road1Item4">Client-side interactions</li>
+              <li data-i18n="road1Item5">Readiness summary</li>
+            </ul>
+          </article>
+
+          <article class="landing-card">
+            <span class="phase-badge is-planned" data-i18n="roadPlannedBadge">Planned capability</span>
+            <h3 class="card-title" data-i18n="road2Title">Phase 2 — Future Development</h3>
+            <ul class="bullet-list is-muted">
+              <li data-i18n="road2Item1">Secure document processing</li>
+              <li data-i18n="road2Item2">PDF text extraction and OCR</li>
+              <li data-i18n="road2Item3">AI-assisted requirement matching</li>
+              <li data-i18n="road2Item4">Improved document classification</li>
+            </ul>
+          </article>
+
+          <article class="landing-card">
+            <span class="phase-badge is-planned" data-i18n="roadPlannedBadge">Planned capability</span>
+            <h3 class="card-title" data-i18n="road3Title">Phase 3 — Future Expansion</h3>
+            <ul class="bullet-list is-muted">
+              <li data-i18n="road3Item1">Saved supplier workspaces</li>
+              <li data-i18n="road3Item2">More procurement document templates</li>
+              <li data-i18n="road3Item3">Organisational accounts</li>
+              <li data-i18n="road3Item4">Additional business-support features</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SDG ALIGNMENT -->
+    <section id="sdgSection" class="band-white">
       <div class="band-inner">
         <div class="sdg-box">
-          <h2 class="section-heading" data-i18n="sdgHeading">Supporting SDG 9.3</h2>
-          <p class="card-body" data-i18n="sdgBody">UN Sustainable Development Goal Target 9.3 aims to increase the access of small-scale enterprises to value chains and markets. Helping small Bangladeshi suppliers avoid paperwork errors makes public procurement fairer and more accessible.</p>
+          <div class="sdg-emblem" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#56C2B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            <div>
+              <div class="sdg-num" data-i18n="sdgNum">9.3</div>
+              <div class="sdg-emblem-text" data-i18n="sdgEmblemLabel">UN SDG Target 9.3</div>
+            </div>
+          </div>
+
+          <div>
+            <span class="sdg-target-pill" data-i18n="sdgGoalLabel">UN Sustainable Development Goal 9 — Industry, Innovation and Infrastructure</span>
+            <h2 class="section-heading" data-i18n="sdgHeading">Supporting more accessible business opportunities</h2>
+            <p class="card-body" data-i18n="sdgBody">Shotyo AI aims to support smaller enterprises by making procurement requirements easier to understand and tender-document preparation more manageable. By reducing information and preparation barriers, the project seeks to help smaller suppliers better prepare for procurement opportunities.</p>
+            <p class="sdg-qual" data-i18n="sdgQual">This is an intended contribution. Increased supplier participation, improved market access and economic impact have not yet been measured.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="band-white">
+    <!-- 9. TRUST AND TRANSPARENCY -->
+    <section id="trustSection" class="band-teal-light">
       <div class="band-inner">
-        <div class="honest-note" role="note" data-i18n="honestNote">
-          Round 1 prototype. All data is fictional. No pilot has been run, so we claim no results.
+        <div class="section-header">
+          <h2 class="section-heading" data-i18n="trustHeading">What this prototype does—and does not do</h2>
         </div>
 
-        <footer class="landing-footer">
-          <span>[ThinkTank]</span>
-          <span data-i18n="mitLicense">MIT License</span>
-        </footer>
+        <div class="grid-2">
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="trustDoTitle">Currently demonstrated</h3>
+            <ul class="bullet-list">
+              <li data-i18n="trustDo1">Interface and navigation</li>
+              <li data-i18n="trustDo2">Sample tender workflow</li>
+              <li data-i18n="trustDo3">File selection and client-side validation</li>
+              <li data-i18n="trustDo4">Editable information fields</li>
+              <li data-i18n="trustDo5">Checklist status management</li>
+              <li data-i18n="trustDo6">Readiness calculation based on user selections</li>
+              <li data-i18n="trustDo7">Sample report generation</li>
+            </ul>
+          </article>
+
+          <article class="landing-card">
+            <h3 class="card-title" data-i18n="trustNotTitle">Not currently implemented</h3>
+            <ul class="bullet-list is-muted">
+              <li data-i18n="trustNot1">Real AI document analysis</li>
+              <li data-i18n="trustNot2">Actual OCR or PDF extraction</li>
+              <li data-i18n="trustNot3">Authenticity verification</li>
+              <li data-i18n="trustNot4">Live e-GP integration</li>
+              <li data-i18n="trustNot5">Backend processing</li>
+              <li data-i18n="trustNot6">Database storage</li>
+              <li data-i18n="trustNot7">Automated legal compliance decisions</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="trust-statement" role="note" data-i18n="honestNote">Shotyo AI is a Round 1 frontend prototype. Sample data and simulated interactions are used to demonstrate the proposed user experience. All tender requirements must be checked against the official procurement documents.</div>
       </div>
     </section>
+
+    <!-- 10. FOOTER -->
+    <footer class="site-footer-band">
+      <div class="band-inner">
+        <div class="site-footer-top">
+          <div>
+            <p class="footer-brand-name">Shotyo AI</p>
+            <p class="footer-tagline" data-i18n="footerTagline">Making tender readiness simpler for small suppliers in Bangladesh.</p>
+            <p class="footer-meta" data-i18n="footerMeta">Team ThinkTank · Aethermind 2026 National Innovation Challenge</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer navigation" data-i18n-aria="footerNavAria">
+            <a href="#homeSection" class="footer-link" data-i18n="footerHome">Home</a>
+            <a href="#howItWorksSection" class="footer-link" data-i18n="footerHow">How it works</a>
+            <a href="#trustSection" class="footer-link" data-i18n="footerPrototype">Prototype</a>
+            <a href="#problemSection" class="footer-link" data-i18n="footerAbout">About</a>
+            <a href="#researchSection" class="footer-link" data-i18n="footerResearch">Research sources</a>
+          </nav>
+        </div>
+
+        <div class="landing-footer">
+          <span>Team ThinkTank</span>
+          <span data-i18n="mitLicense">MIT License</span>
+        </div>
+      </div>
+    </footer>
   </main>
 
   <div id="demoShell" class="app-shell hidden">
@@ -2203,6 +2844,7 @@
           <div id="checklistProgressBar" class="readiness-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Tender readiness" data-i18n-aria="readinessAria">
             <div id="checklistProgressFill" class="readiness-fill"></div>
           </div>
+          <p class="readiness-disclaimer" data-i18n="readinessDisclaimer">Your readiness score reflects the checklist statuses you select. It does not confirm document authenticity, legal eligibility or guaranteed tender compliance.</p>
         </div>
 
         <div class="status-legend" role="note">
@@ -2255,10 +2897,11 @@
           </div>
 
           <div class="report-section-block">
-            <h2 class="report-issues-heading" data-i18n="reportFoundTitle">Verified documents</h2>
+            <h2 class="report-issues-heading" data-i18n="reportFoundTitle">Documents marked Found</h2>
             <div id="reportFoundList" class="report-issues-list"></div>
           </div>
 
+          <p class="readiness-disclaimer" data-i18n="readinessDisclaimer">Your readiness score reflects the checklist statuses you select. It does not confirm document authenticity, legal eligibility or guaranteed tender compliance.</p>
           <p class="report-disclaimer" data-i18n="reportDisclaimer">Demo report generated from fictional sample data and user edits. No real OCR or AI verification was performed.</p>
         </div>
 
@@ -2315,39 +2958,126 @@
           docSheetAria: "Sample tender notice document",
           reviewPanelAria: "Required by this tender",
           previewAlt: "Selected document preview",
-          tryFreeDemo: "Try free demo",
-          heroHeadline: "Check your tender paperwork before you submit",
-          heroSubtitle: "Small suppliers in Bangladesh often lose valid bids over a single missing certificate or misread deadline.",
+          tryFreeDemo: "Try the free demo",
+          heroHeadline: "Prepare for tenders with greater clarity.",
+          heroSubtitle: "Shotyo AI helps small suppliers in Bangladesh organise tender requirements, identify potentially missing documents and understand what they need to prepare before submission.",
+          heroSecondaryCta: "How it works",
+          heroDisclosure: "Interactive prototype • Sample tender data • English & Bangla",
           heroPreviewTitle: "Sample check preview",
           heroPreviewScore: "60% ready",
-          problemHeading: "The problem",
-          prob1Title: "Dense tender notices",
-          prob1Body: "Key dates, bid security amounts, and attachment lists are buried across long Bangla and English pages.",
-          prob2Title: "Last-minute manual checks",
-          prob2Body: "Small teams check Trade Licence, TIN, VAT, and experience letters by hand right before the deadline.",
-          prob3Title: "Bids rejected on paperwork",
-          prob3Body: "One missing or unreadable attachment can disqualify an otherwise competitive supplier bid.",
-          howItWorksHeading: "How it works",
-          how1Body: "Add a tender PDF or a clear photo of the notice.",
-          how2Body: "Check extracted requirements and edit any uncertain field.",
-          how3Body: "See which certificates are found, unsure, or missing.",
-          how4Body: "Get a clear readiness summary before you submit.",
-          featuresHeading: "Features",
-          feat1Title: "Document reading",
-          feat1Body: "Reads tender notices in Bangla or English quickly.",
-          feat2Title: "Key details extraction",
-          feat2Body: "Pulls Tender ID, procuring entity, deadline, amount, and bid security.",
-          feat3Title: "Checklist check",
-          feat3Body: "Checks your paperwork against required supplier documents.",
-          feat4Title: "Confidence highlights",
-          feat4Body: "Marks uncertain values so you can review and edit them.",
-          feat5Title: "Photo capture planned",
-          feat5Body: "Phone camera capture with blur warnings planned for field suppliers.",
-          feat6Title: "Report download",
-          feat6Body: "Builds a simple action summary listing every gap before submission.",
-          sdgHeading: "Supporting SDG 9.3",
-          sdgBody: "UN Sustainable Development Goal Target 9.3 aims to increase the access of small-scale enterprises to value chains and markets. Helping small Bangladeshi suppliers avoid paperwork errors makes public procurement fairer and more accessible.",
-          honestNote: "Round 1 prototype. All data is fictional. No pilot has been run, so we claim no results.",
+          problemHeading: "Why tender preparation can be challenging",
+          problemIntro: "Preparing a tender involves more than submitting a form. Suppliers must understand the requirements of a specific procurement opportunity and organise the supporting documents needed for submission.",
+          prob1Title: "Understanding tender requirements",
+          prob1Body: "Tender documents can contain multiple instructions, eligibility conditions and supporting-document requirements. Suppliers must identify which requirements apply to their specific tender.",
+          prob2Title: "Keeping documents organised",
+          prob2Body: "Suppliers may need to maintain several business and supporting documents, including trade licences, tax certificates, VAT documents and authorisation records, depending on the tender.",
+          prob3Title: "Knowing what is still missing",
+          prob3Body: "Without an organised checklist, it can be difficult to track which requirements have been addressed and which items still need attention.",
+          problemTakeaway: "Shotyo AI aims to turn complex tender requirements into a clearer, more manageable preparation checklist.",
+          researchHeading: "Built around real procurement requirements",
+          researchIntro: "Bangladesh's public procurement ecosystem involves structured registration requirements and different standard tender documents for different procurement categories.",
+          res1Title: "Multiple supporting documents",
+          res1Body: "The Bangladesh e-GP portal lists documents such as trade licences, TIN certificates, VAT certificates, authorisation letters and identity documents for national tenderer registration, subject to applicable requirements.",
+          res1SourceLabel: "Official e-GP documentation",
+          res1SourceText: "e-GP Mandatory Registration Documents",
+          res2Title: "Different tender document types",
+          res2Body: "The Bangladesh Public Procurement Authority publishes standard tender documents for goods, works and services, reflecting different procurement methods and requirements.",
+          res2SourceLabel: "Public procurement standard templates",
+          res2SourceText: "BPPA Standard Tender Documents",
+          res3Title: "Procurement information challenges",
+          res3Body: "Public procurement research has identified opportunities to improve information extraction, reporting and tracking within procurement systems.",
+          res3SourceLabel: "Public procurement system assessment",
+          res3SourceText: "World Bank Bangladesh Procurement Assessment (PDF)",
+          researchDisclaimer: "These sources establish procurement requirements and broader information-management challenges. They do not constitute a completed survey of Shotyo AI's target customers.",
+          audienceHeading: "Designed for smaller suppliers",
+          audienceIntro: "Shotyo AI focuses on businesses that need practical guidance when preparing tender documentation but may not have dedicated tender-management teams.",
+          aud1Title: "First-time bidders",
+          aud1Body: "Suppliers entering public or institutional bidding who need a clear checklist of standard documentation.",
+          aud2Title: "Owner-managed businesses",
+          aud2Body: "Founders and small teams preparing bids alongside daily operations without dedicated tender specialists.",
+          aud3Title: "Small goods suppliers",
+          aud3Body: "Businesses bidding on equipment, material or product supply contracts across different procuring entities.",
+          aud4Title: "Small service providers",
+          aud4Body: "Service firms and local contractors organising tax, VAT, authorisation and experience records before submission.",
+          howItWorksHeading: "From tender notice to organised checklist",
+          howItWorksNote: "In this Round 1 prototype, the reading step simulates extraction using sample tender data.",
+          how1Title: "Add tender",
+          how1Body: "Select a sample tender or add a supported file to explore the prototype.",
+          how2Title: "Review details",
+          how2Body: "Review the tender information and confirm the details shown in the prototype.",
+          how3Title: "Check documents",
+          how3Body: "Use Found, Unsure and Missing to organise your document-preparation status.",
+          how4Title: "Get a report",
+          how4Body: "View your readiness summary and identify the items requiring further attention.",
+          bizBadge: "Business model under validation",
+          bizHeading: "A flexible model for different supplier needs",
+          bizIntro: "Shotyo AI is exploring a freemium model complemented by pay-per-tender access and recurring subscriptions.",
+          biz1Title: "Free Starter",
+          biz1Item1: "Basic checklist experience",
+          biz1Item2: "Limited tender reviews",
+          biz1Item3: "Basic readiness summary",
+          biz2Title: "Pay Per Tender",
+          biz2Item1: "One-time payment for an individual tender review",
+          biz2Item2: "Detailed checklist",
+          biz2Item3: "Downloadable report",
+          biz3Title: "Professional Subscription",
+          biz3Item1: "Multiple tender reviews",
+          biz3Item2: "Saved workspaces",
+          biz3Item3: "Organised document records",
+          biz3Item4: "Detailed reporting",
+          bizFuture: "Future opportunity: Business and institutional access for supplier associations, training providers and organisations supporting smaller businesses.",
+          roadHeading: "Designed to grow in stages",
+          roadIntro: "Shotyo AI separates the current interactive Round 1 frontend prototype from planned document-processing and workspace capabilities.",
+          road1Badge: "Current prototype",
+          roadPlannedBadge: "Planned capability",
+          road1Title: "Phase 1 — Current Round 1 Prototype",
+          road1Item1: "Bilingual interface",
+          road1Item2: "Guided checklist",
+          road1Item3: "Sample tender data",
+          road1Item4: "Client-side interactions",
+          road1Item5: "Readiness summary",
+          road2Title: "Phase 2 — Future Development",
+          road2Item1: "Secure document processing",
+          road2Item2: "PDF text extraction and OCR",
+          road2Item3: "AI-assisted requirement matching",
+          road2Item4: "Improved document classification",
+          road3Title: "Phase 3 — Future Expansion",
+          road3Item1: "Saved supplier workspaces",
+          road3Item2: "More procurement document templates",
+          road3Item3: "Organisational accounts",
+          road3Item4: "Additional business-support features",
+          sdgNum: "9.3",
+          sdgEmblemLabel: "UN SDG Target 9.3",
+          sdgGoalLabel: "UN Sustainable Development Goal 9 — Industry, Innovation and Infrastructure",
+          sdgHeading: "Supporting more accessible business opportunities",
+          sdgBody: "Shotyo AI aims to support smaller enterprises by making procurement requirements easier to understand and tender-document preparation more manageable. By reducing information and preparation barriers, the project seeks to help smaller suppliers better prepare for procurement opportunities.",
+          sdgQual: "This is an intended contribution. Increased supplier participation, improved market access and economic impact have not yet been measured.",
+          trustHeading: "What this prototype does—and does not do",
+          trustDoTitle: "Currently demonstrated",
+          trustDo1: "Interface and navigation",
+          trustDo2: "Sample tender workflow",
+          trustDo3: "File selection and client-side validation",
+          trustDo4: "Editable information fields",
+          trustDo5: "Checklist status management",
+          trustDo6: "Readiness calculation based on user selections",
+          trustDo7: "Sample report generation",
+          trustNotTitle: "Not currently implemented",
+          trustNot1: "Real AI document analysis",
+          trustNot2: "Actual OCR or PDF extraction",
+          trustNot3: "Authenticity verification",
+          trustNot4: "Live e-GP integration",
+          trustNot5: "Backend processing",
+          trustNot6: "Database storage",
+          trustNot7: "Automated legal compliance decisions",
+          honestNote: "Shotyo AI is a Round 1 frontend prototype. Sample data and simulated interactions are used to demonstrate the proposed user experience. All tender requirements must be checked against the official procurement documents.",
+          footerTagline: "Making tender readiness simpler for small suppliers in Bangladesh.",
+          footerMeta: "Team ThinkTank · Aethermind 2026 National Innovation Challenge",
+          footerNavAria: "Footer navigation",
+          footerHome: "Home",
+          footerHow: "How it works",
+          footerPrototype: "Prototype",
+          footerAbout: "About",
+          footerResearch: "Research sources",
           mitLicense: "MIT License",
           history: "History",
           historyTitle: "Past checks",
@@ -2425,7 +3155,8 @@
           errEmptyFields: "Please fill in all tender fields before continuing.",
           confirmFieldsBtn: "Confirm fields",
           checklistHeading: "Found in your documents",
-          legendFound: "Document detected and ready to include in your bid.",
+          readinessDisclaimer: "Your readiness score reflects the checklist statuses you select. It does not confirm document authenticity, legal eligibility or guaranteed tender compliance.",
+          legendFound: "Marked as available and ready to include in your preparation file.",
           legendUnsure: "Partially matched or unclear scan — check before submitting.",
           legendMissing: "Required by the tender, not yet found in your paperwork.",
           checklistHelper: "Fictional sample checklist. Change any item status below to test how readiness and the report update.",
@@ -2444,7 +3175,7 @@
           hintExp: "Upload a signed Completion Certificate from a similar supply contract meeting the tender's minimum value.",
           continueReportBtn: "Continue to report",
           reportHeading: "Tender check report",
-          verdictReady: "Ready to submit",
+          verdictReady: "All items marked Found",
           verdictReview: "Needs review before submission",
           verdictIncomplete: "Action required before submission",
           metaTenderId: "Tender ID:",
@@ -2456,7 +3187,7 @@
           metaSourceFile: "Selected file (demo):",
           metaGeneratedAt: "Generated (local):",
           reportIssuesTitle: "Items needing attention",
-          reportFoundTitle: "Verified documents",
+          reportFoundTitle: "Documents marked Found",
           reportNoneFound: "No documents are marked as Found yet.",
           reportAllClear: "All required documents are marked as Found in this demo.",
           reportDisclaimer: "Demo report generated from fictional sample data and user edits. No real OCR or AI verification was performed.",
@@ -2480,39 +3211,126 @@
           docSheetAria: "নমুনা দরপত্র বিজ্ঞপ্তির পাতা",
           reviewPanelAria: "এই টেন্ডারের জন্য প্রয়োজনীয়",
           previewAlt: "নির্বাচিত নথির প্রিভিউ",
-          tryFreeDemo: "বিনামূল্যে ডেমো দেখুন",
-          heroHeadline: "জমা দেওয়ার আগে আপনার টেন্ডারের কাগজপত্র যাচাই করুন",
-          heroSubtitle: "বাংলাদেশের ক্ষুদ্র সরবরাহকারীরা প্রায়ই একটি সনদ না থাকা বা শেষ তারিখ ভুল বোঝার কারণে বৈধ দরপত্র হারান।",
+          tryFreeDemo: "ফ্রি ডেমো দেখুন",
+          heroHeadline: "আরও স্পষ্টভাবে দরপত্রের জন্য প্রস্তুতি নিন।",
+          heroSubtitle: "Shotyo AI বাংলাদেশের ক্ষুদ্র সরবরাহকারীদের দরপত্রের শর্তাবলি গুছিয়ে রাখতে, সম্ভাব্য অনুপস্থিত নথি চিহ্নিত করতে এবং জমা দেওয়ার আগে কী কী প্রস্তুত করতে হবে তা বুঝতে সহায়তা করে।",
+          heroSecondaryCta: "কীভাবে কাজ করে",
+          heroDisclosure: "ইন্টারঅ্যাক্টিভ প্রোটোটাইপ • নমুনা দরপত্র তথ্য • ইংরেজি ও বাংলা",
           heroPreviewTitle: "নমুনা যাচাই প্রিভিউ",
           heroPreviewScore: "৬০% প্রস্তুত",
-          problemHeading: "সমস্যা",
-          prob1Title: "জটিল ও দীর্ঘ দরপত্র বিজ্ঞপ্তি",
-          prob1Body: "গুরুত্বপূর্ণ তারিখ, বিড সিকিউরিটির পরিমাণ এবং সংযুক্তির তালিকা বাংলা ও ইংরেজি দীর্ঘ পাতায় ছড়িয়ে থাকে।",
-          prob2Title: "শেষ মুহূর্তে হাতে-কলমে যাচাই",
-          prob2Body: "ছোট দলগুলো শেষ সময়ের ঠিক আগে ট্রেড লাইসেন্স, টিআইএন, ভ্যাট ও অভিজ্ঞতার সনদ হাতে-কলমে মিলিয়ে দেখে।",
-          prob3Title: "কাগজপত্রের ভুলে দরপত্র বাতিল",
-          prob3Body: "একটি অনুপস্থিত বা অস্পষ্ট সংযুক্তির কারণে প্রতিযোগিতামূলক দরপত্রও বাতিল হয়ে যেতে পারে।",
-          howItWorksHeading: "কীভাবে কাজ করে",
-          how1Body: "দরপত্রের পিডিএফ বা বিজ্ঞপ্তির স্পষ্ট ছবি যুক্ত করুন।",
-          how2Body: "প্রাপ্ত শর্তাবলি যাচাই করুন এবং অনিশ্চিত তথ্য সম্পাদনা করুন।",
-          how3Body: "কোন সনদগুলো পাওয়া গেছে, অনিশ্চিত বা বাকি আছে তা দেখুন।",
-          how4Body: "জমা দেওয়ার আগে প্রস্তুতির একটি স্পষ্ট সারসংক্ষেপ পান।",
-          featuresHeading: "বৈশিষ্ট্যসমূহ",
-          feat1Title: "নথি পাঠ",
-          feat1Body: "বাংলা বা ইংরেজি দরপত্র বিজ্ঞপ্তি দ্রুত পড়ে নেয়।",
-          feat2Title: "মূল তথ্য সংগ্রহ",
-          feat2Body: "টেন্ডার আইডি, ক্রয়কারী সংস্থা, শেষ তারিখ, পরিমাণ ও বিড সিকিউরিটি আলাদা করে।",
-          feat3Title: "চেকলিস্ট যাচাই",
-          feat3Body: "প্রয়োজনীয় সরবরাহকারী কাগজপত্রের সাথে আপনার নথি মিলিয়ে দেখে।",
-          feat4Title: "নির্ভরযোগ্যতা নির্দেশক",
-          feat4Body: "অনিশ্চিত মানগুলো চিহ্নিত করে যাতে আপনি যাচাই ও সম্পাদনা করতে পারেন।",
-          feat5Title: "ছবি তোলার সুবিধা (পরিকল্পিত)",
-          feat5Body: "মাঠপর্যায়ের সরবরাহকারীদের জন্য ঝাপসা ছবি সতর্কতাসহ ক্যামেরা সুবিধা পরিকল্পিত রয়েছে।",
-          feat6Title: "রিপোর্ট ডাউনলোড",
-          feat6Body: "জমা দেওয়ার আগে প্রতিটি ঘাটতির সহজ করণীয় সারসংক্ষেপ তৈরি করে।",
-          sdgHeading: "SDG 9.3-এ সহায়তা",
-          sdgBody: "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা ৯.৩-এর লক্ষ্য হলো ক্ষুদ্র উদ্যোক্তাদের বাজার ও ভ্যালু চেইনে প্রবেশাধিকার বাড়ানো। বাংলাদেশের ক্ষুদ্র সরবরাহকারীদের কাগজপত্রের ভুল এড়াতে সহায়তা করলে সরকারি ক্রয় আরও ন্যায্য ও সহজলভ্য হয়।",
-          honestNote: "রাউন্ড ১ প্রোটোটাইপ। সব তথ্য কাল্পনিক। কোনো পাইলট পরিচালিত হয়নি, তাই আমরা কোনো ফলাফল দাবি করছি না।",
+          problemHeading: "দরপত্র প্রস্তুতি কেন চ্যালেঞ্জিং হতে পারে",
+          problemIntro: "দরপত্র প্রস্তুত করা কেবল একটি ফর্ম জমা দেওয়ার বিষয় নয়। নির্দিষ্ট ক্রয় সুযোগের শর্তাবলি বুঝে জমা দেওয়ার জন্য প্রয়োজনীয় সহায়ক কাগজপত্র সরবরাহকারীদের গুছিয়ে রাখতে হয়।",
+          prob1Title: "দরপত্রের শর্তাবলি বোঝা",
+          prob1Body: "দরপত্র নথিতে একাধিক নির্দেশনা, যোগ্যতার শর্ত ও সহায়ক কাগজপত্রের চাহিদা থাকতে পারে। নির্দিষ্ট দরপত্রের জন্য কোন শর্তগুলো প্রযোজ্য তা সরবরাহকারীদের শনাক্ত করতে হয়।",
+          prob2Title: "কাগজপত্র গুছিয়ে রাখা",
+          prob2Body: "দরপত্রের ধরন অনুযায়ী সরবরাহকারীদের ট্রেড লাইসেন্স, কর সনদ, ভ্যাট নথি ও অনুমোদনের কাগজপত্রসহ বিভিন্ন ব্যবসায়িক ও সহায়ক নথি সংরক্ষণ করতে হতে পারে।",
+          prob3Title: "কী এখনো বাকি আছে তা জানা",
+          prob3Body: "একটি গোছানো চেকলিস্ট ছাড়া কোন শর্তগুলো পূরণ হয়েছে এবং কোন বিষয়গুলোতে এখনো মনোযোগ দেওয়া প্রয়োজন তা অনুসরণ করা কঠিন হতে পারে।",
+          problemTakeaway: "Shotyo AI জটিল দরপত্রের শর্তাবলিকে একটি সহজ ও পরিচালনাযোগ্য প্রস্তুতি চেকলিস্টে রূপান্তর করার লক্ষ্য নিয়ে কাজ করছে।",
+          researchHeading: "বাস্তব ক্রয় শর্তাবলির আলোকে নির্মিত",
+          researchIntro: "বাংলাদেশের সরকারি ক্রয় ব্যবস্থায় কাঠামোবদ্ধ নিবন্ধন শর্তাবলি এবং বিভিন্ন ক্রয় শ্রেণির জন্য ভিন্ন ভিন্ন মানসম্মত দরপত্র নথি রয়েছে।",
+          res1Title: "একাধিক সহায়ক কাগজপত্র",
+          res1Body: "বাংলাদেশ ই-জিপি পোর্টালে জাতীয় দরপত্রদাতা নিবন্ধনের জন্য প্রযোজ্য শর্ত সাপেক্ষে ট্রেড লাইসেন্স, টিআইএন সনদ, ভ্যাট সনদ, অনুমোদনপত্র এবং পরিচয়পত্রের মতো নথির তালিকা উল্লেখ রয়েছে।",
+          res1SourceLabel: "অফিশিয়াল ই-জিপি নথিপত্র",
+          res1SourceText: "ই-জিপি বাধ্যতামূলক নিবন্ধন নথি",
+          res2Title: "ভিন্ন ভিন্ন দরপত্র নথির ধরন",
+          res2Body: "বাংলাদেশ পাবলিক প্রকিউরমেন্ট অথরিটি (BPPA) পণ্য, কার্য ও সেবার জন্য মানসম্মত দরপত্র নথি প্রকাশ করে, যা ভিন্ন ভিন্ন ক্রয় পদ্ধতি ও শর্ত প্রতিফলিত করে।",
+          res2SourceLabel: "সরকারি ক্রয় মানসম্মত টেমপ্লেট",
+          res2SourceText: "বিপিপিএ অনলাইন স্ট্যান্ডার্ড টেন্ডার ডকুমেন্টস",
+          res3Title: "ক্রয় তথ্য ব্যবস্থাপনার চ্যালেঞ্জ",
+          res3Body: "সরকারি ক্রয় সংক্রান্ত গবেষণায় ক্রয় ব্যবস্থার ভেতরে তথ্য সংগ্রহ, প্রতিবেদন তৈরি ও ট্র্যাকিং উন্নত করার সুযোগ চিহ্নিত করা হয়েছে।",
+          res3SourceLabel: "সরকারি ক্রয় ব্যবস্থা মূল্যায়ন",
+          res3SourceText: "বিশ্বব্যাংক বাংলাদেশ প্রকিউরমেন্ট মূল্যায়ন (PDF)",
+          researchDisclaimer: "এই উৎসগুলো ক্রয় শর্তাবলি ও বৃহত্তর তথ্য-ব্যবস্থাপনা চ্যালেঞ্জ তুলে ধরে। এগুলো Shotyo AI-এর লক্ষ্যভুক্ত গ্রাহকদের ওপর কোনো সম্পন্ন জরিপ নয়।",
+          audienceHeading: "ক্ষুদ্র সরবরাহকারীদের জন্য নকশাকৃত",
+          audienceIntro: "Shotyo AI এমন ব্যবসাগুলোর ওপর মনোযোগ দেয় যাদের দরপত্র নথিপত্র প্রস্তুতিতে ব্যবহারিক নির্দেশনা প্রয়োজন, কিন্তু নিজস্ব দরপত্র ব্যবস্থাপনা দল নেই।",
+          aud1Title: "প্রথমবার অংশগ্রহণকারী দরপত্রদাতা",
+          aud1Body: "সরকারি বা প্রাতিষ্ঠানিক দরপত্রে প্রথমবার অংশ নেওয়া সরবরাহকারী, যাদের প্রচলিত কাগজপত্রের স্পষ্ট চেকলিস্ট প্রয়োজন।",
+          aud2Title: "স্বত্বাধিকারী-পরিচালিত ব্যবসা",
+          aud2Body: "দৈনন্দিন ব্যবসায়িক কাজের পাশাপাশি নিজস্ব দরপত্র বিশেষজ্ঞ ছাড়াই দরপত্র প্রস্তুত করা উদ্যোক্তা ও ক্ষুদ্র দল।",
+          aud3Title: "ক্ষুদ্র পণ্য সরবরাহকারী",
+          aud3Body: "যন্ত্রপাতি, উপকরণ বা পণ্য সরবরাহের দরপত্রে অংশ নেওয়া ব্যবসা, যারা লাইসেন্স, কর ও বিড সিকিউরিটি গুছিয়ে রাখে।",
+          aud4Title: "ক্ষুদ্র সেবা প্রদানকারী",
+          aud4Body: "জমা দেওয়ার আগে কর, ভ্যাট, অনুমোদন ও অভিজ্ঞতার নথি গুছিয়ে রাখা সেবা প্রতিষ্ঠান ও স্থানীয় ঠিকাদার।",
+          howItWorksHeading: "দরপত্র বিজ্ঞপ্তি থেকে গোছানো চেকলিস্ট",
+          howItWorksNote: "এই রাউন্ড ১ প্রোটোটাইপে পঠন ধাপটি নমুনা দরপত্র তথ্য ব্যবহার করে অনুকরণ (সিমুলেট) করা হয়েছে।",
+          how1Title: "দরপত্র যুক্ত করুন",
+          how1Body: "প্রোটোটাইপটি ঘুরে দেখতে একটি নমুনা দরপত্র বেছে নিন বা সমর্থিত ফাইল যুক্ত করুন।",
+          how2Title: "তথ্য পর্যালোচনা করুন",
+          how2Body: "প্রোটোটাইপে প্রদর্শিত দরপত্রের তথ্য পর্যালোচনা করুন এবং নিশ্চিত করুন।",
+          how3Title: "নথি যাচাই করুন",
+          how3Body: "আপনার নথি প্রস্তুতির অবস্থা সাজাতে পাওয়া গেছে, নিশ্চিত নয় ও পাওয়া যায়নি ব্যবহার করুন।",
+          how4Title: "রিপোর্ট পান",
+          how4Body: "আপনার প্রস্তুতির সারসংক্ষেপ দেখুন এবং যে বিষয়গুলোতে আরও মনোযোগ প্রয়োজন তা চিহ্নিত করুন।",
+          bizBadge: "ব্যবসায়িক মডেল যাচাই পর্যায়ে রয়েছে",
+          bizHeading: "বিভিন্ন সরবরাহকারীর প্রয়োজনে নমনীয় মডেল",
+          bizIntro: "Shotyo AI ফ্রিমিয়াম মডেলের পাশাপাশি প্রতি-দরপত্র পেমেন্ট এবং নিয়মিত সাবস্ক্রিপশন চালুর সম্ভাবনা অন্বেষণ করছে।",
+          biz1Title: "ফ্রি স্টার্টার",
+          biz1Item1: "মৌলিক চেকলিস্ট অভিজ্ঞতা",
+          biz1Item2: "সীমিত দরপত্র পর্যালোচনা",
+          biz1Item3: "সাধারণ প্রস্তুতি সারসংক্ষেপ",
+          biz2Title: "প্রতি দরপত্রে পেমেন্ট",
+          biz2Item1: "একক দরপত্র পর্যালোচনার জন্য এককালীন পেমেন্ট",
+          biz2Item2: "বিস্তারিত চেকলিস্ট",
+          biz2Item3: "ডাউনলোডযোগ্য রিপোর্ট",
+          biz3Title: "প্রফেশনাল সাবস্ক্রিপশন",
+          biz3Item1: "একাধিক দরপত্র পর্যালোচনা",
+          biz3Item2: "সংরক্ষিত ওয়ার্কস্পেস",
+          biz3Item3: "গোছানো নথির রেকর্ড",
+          biz3Item4: "বিস্তারিত রিপোর্টিং",
+          bizFuture: "ভবিষ্যৎ সম্ভাবনা: সরবরাহকারী সমিতি, প্রশিক্ষণ প্রদানকারী ও ক্ষুদ্র ব্যবসাকে সহায়তাকারী সংস্থার জন্য ব্যবসায়িক ও প্রাতিষ্ঠানিক অ্যাক্সেস।",
+          roadHeading: "ধাপে ধাপে বিকশিত হওয়ার নকশা",
+          roadIntro: "Shotyo AI বর্তমান ইন্টারঅ্যাক্টিভ রাউন্ড ১ ফ্রন্টএন্ড প্রোটোটাইপকে পরিকল্পিত নথি-প্রক্রিয়াকরণ ও ওয়ার্কস্পেস সুবিধা থেকে স্পষ্টভাবে আলাদা রাখে।",
+          road1Badge: "বর্তমান প্রোটোটাইপ",
+          roadPlannedBadge: "পরিকল্পিত সক্ষমতা",
+          road1Title: "ধাপ ১ — বর্তমান রাউন্ড ১ প্রোটোটাইপ",
+          road1Item1: "দ্বিভাষিক ইন্টারফেস",
+          road1Item2: "নির্দেশিত চেকলিস্ট",
+          road1Item3: "নমুনা দরপত্র তথ্য",
+          road1Item4: "ক্লায়েন্ট-সাইড ইন্টারঅ্যাকশন",
+          road1Item5: "প্রস্তুতি সারসংক্ষেপ",
+          road2Title: "ধাপ ২ — ভবিষ্যৎ উন্নয়ন",
+          road2Item1: "নিরাপদ নথি প্রক্রিয়াকরণ",
+          road2Item2: "পিডিএফ টেক্সট সংগ্রহ ও ওসিআর (OCR)",
+          road2Item3: "এআই-সহায়তাপ্রাপ্ত শর্ত মিলকরণ",
+          road2Item4: "উন্নত নথি শ্রেণিবিন্যাস",
+          road3Title: "ধাপ ৩ — ভবিষ্যৎ সম্প্রসারণ",
+          road3Item1: "সংরক্ষিত সরবরাহকারী ওয়ার্কস্পেস",
+          road3Item2: "আরও ক্রয় নথির টেমপ্লেট",
+          road3Item3: "প্রাতিষ্ঠানিক অ্যাকাউন্ট",
+          road3Item4: "অতিরিক্ত ব্যবসা-সহায়তা সুবিধা",
+          sdgNum: "৯.৩",
+          sdgEmblemLabel: "জাতিসংঘ SDG লক্ষ্য ৯.৩",
+          sdgGoalLabel: "জাতিসংঘ টেকসই উন্নয়ন লক্ষ্যমাত্রা ৯ — শিল্প, উদ্ভাবন ও অবকাঠামো",
+          sdgHeading: "সহজলভ্য ব্যবসায়িক সুযোগে সহায়তা",
+          sdgBody: "Shotyo AI ক্রয় শর্তাবলি সহজবোধ্য করে এবং দরপত্র নথি প্রস্তুতি আরও পরিচালনাযোগ্য করে ক্ষুদ্র উদ্যোগগুলোকে সহায়তা করতে চায়। তথ্য ও প্রস্তুতির বাধা কমিয়ে ক্ষুদ্র সরবরাহকারীদের ক্রয় সুযোগের জন্য আরও ভালোভাবে প্রস্তুত হতে সাহায্য করাই এই প্রকল্পের লক্ষ্য।",
+          sdgQual: "এটি একটি প্রত্যাশিত অবদান। সরবরাহকারীদের অংশগ্রহণ বৃদ্ধি, বাজারে প্রবেশাধিকার উন্নতি এবং অর্থনৈতিক প্রভাব এখনো পরিমাপ করা হয়নি।",
+          trustHeading: "এই প্রোটোটাইপ কী করে—এবং কী করে না",
+          trustDoTitle: "বর্তমানে প্রদর্শিত",
+          trustDo1: "ইন্টারফেস ও নেভিগেশন",
+          trustDo2: "নমুনা দরপত্র কর্মপ্রবাহ",
+          trustDo3: "ফাইল নির্বাচন ও ক্লায়েন্ট-সাইড যাচাইকরণ",
+          trustDo4: "সম্পাদনাযোগ্য তথ্য ঘর",
+          trustDo5: "চেকলিস্ট অবস্থা ব্যবস্থাপনা",
+          trustDo6: "ব্যবহারকারীর নির্বাচনের ভিত্তিতে প্রস্তুতি গণনা",
+          trustDo7: "নমুনা রিপোর্ট তৈরি",
+          trustNotTitle: "বর্তমানে বাস্তবায়িত নয়",
+          trustNot1: "আসল এআই নথি বিশ্লেষণ",
+          trustNot2: "প্রকৃত ওসিআর (OCR) বা পিডিএফ পাঠ",
+          trustNot3: "নথির সত্যতা যাচাইকরণ",
+          trustNot4: "সরাসরি ই-জিপি সংযোগ",
+          trustNot5: "ব্যাকএন্ড প্রক্রিয়াকরণ",
+          trustNot6: "ডাটাবেস সংরক্ষণ",
+          trustNot7: "স্বয়ংক্রিয় আইনি সম্মতি সিদ্ধান্ত",
+          honestNote: "Shotyo AI একটি রাউন্ড ১ ফ্রন্টএন্ড প্রোটোটাইপ। প্রস্তাবিত ব্যবহারকারীর অভিজ্ঞতা প্রদর্শনের জন্য নমুনা তথ্য ও অনুকৃত ইন্টারঅ্যাকশন ব্যবহার করা হয়েছে। সকল দরপত্রের শর্তাবলি অবশ্যই অফিশিয়াল ক্রয় নথির সাথে মিলিয়ে যাচাই করতে হবে।",
+          footerTagline: "বাংলাদেশের ক্ষুদ্র সরবরাহকারীদের জন্য দরপত্র প্রস্তুতি আরও সহজ করা।",
+          footerMeta: "টিম ThinkTank · অ্যারথারমাইন্ড (Aethermind) ২০২৬ ন্যাশনাল ইনোভেশন চ্যালেঞ্জ",
+          footerNavAria: "ফুটার নেভিগেশন",
+          footerHome: "হোম",
+          footerHow: "কীভাবে কাজ করে",
+          footerPrototype: "প্রোটোটাইপ",
+          footerAbout: "সম্পর্কে",
+          footerResearch: "গবেষণার উৎস",
           mitLicense: "MIT লাইসেন্স",
           history: "ইতিহাস",
           historyTitle: "পূর্বের যাচাইসমূহ",
@@ -2590,7 +3408,8 @@
           errEmptyFields: "এগোনোর আগে অনুগ্রহ করে দরপত্রের সব তথ্য পূরণ করুন।",
           confirmFieldsBtn: "তথ্য নিশ্চিত করুন",
           checklistHeading: "আপনার নথিতে যা পাওয়া গেছে",
-          legendFound: "নথিটি পাওয়া গেছে এবং দরপত্রের সাথে জমা দেওয়ার জন্য প্রস্তুত।",
+          readinessDisclaimer: "আপনার প্রস্তুতির হার আপনার নির্বাচিত চেকলিস্ট অবস্থার প্রতিফলন মাত্র। এটি নথির সত্যতা, আইনি যোগ্যতা বা নিশ্চিত দরপত্র সম্মতি প্রমাণ করে না।",
+          legendFound: "নথিটি সংগ্রহে আছে এবং প্রস্তুতির ফাইলে অন্তর্ভুক্ত করার জন্য প্রস্তুত হিসেবে চিহ্নিত।",
           legendUnsure: "আংশিকভাবে মিলেছে বা অস্পষ্ট স্ক্যান — জমা দেওয়ার আগে যাচাই করুন।",
           legendMissing: "টেন্ডারের জন্য আবশ্যক, তবে আপনার কাগজপত্রে এখনো পাওয়া যায়নি।",
           checklistHelper: "কাল্পনিক নমুনা চেকলিস্ট। প্রস্তুতি ও রিপোর্ট কীভাবে পরিবর্তিত হয় তা দেখতে যেকোনো আইটেমের অবস্থা পরিবর্তন করুন।",
@@ -2609,7 +3428,7 @@
           hintExp: "টেন্ডারের ন্যূনতম মূল্যের শর্ত পূরণ করে এমন অনুরূপ সরবরাহ কাজের স্বাক্ষরিত সমাপ্তি সনদ আপলোড করুন।",
           continueReportBtn: "রিপোর্টে যান",
           reportHeading: "টেন্ডার যাচাইয়ের রিপোর্ট",
-          verdictReady: "জমা দেওয়ার জন্য প্রস্তুত",
+          verdictReady: "সব আইটেম ‘পাওয়া গেছে’ চিহ্নিত",
           verdictReview: "জমা দেওয়ার আগে যাচাই প্রয়োজন",
           verdictIncomplete: "জমা দেওয়ার আগে সংশোধন আবশ্যক",
           metaTenderId: "টেন্ডার আইডি:",
@@ -2621,7 +3440,7 @@
           metaSourceFile: "নির্বাচিত ফাইল (ডেমো):",
           metaGeneratedAt: "প্রস্তুতির সময় (লোকাল):",
           reportIssuesTitle: "যে বিষয়গুলো দেখা প্রয়োজন",
-          reportFoundTitle: "যাচাইকৃত নথিসমূহ",
+          reportFoundTitle: "‘পাওয়া গেছে’ হিসেবে চিহ্নিত নথি",
           reportNoneFound: "এখনো কোনো নথি পাওয়া গেছে হিসেবে চিহ্নিত নয়।",
           reportAllClear: "এই ডেমোতে প্রয়োজনীয় সব নথি পাওয়া গেছে হিসেবে চিহ্নিত আছে।",
           reportDisclaimer: "কাল্পনিক নমুনা তথ্য ও ব্যবহারকারীর সম্পাদনা থেকে তৈরি ডেমো রিপোর্ট। এখানে কোনো আসল OCR বা AI যাচাই করা হয়নি।",
@@ -3120,6 +3939,7 @@
         var lines = [
           currentLang === "bn" ? "Shotyo AI — ডেমো টেন্ডার যাচাই রিপোর্ট" : "SHOTYO AI — DEMO TENDER CHECK REPORT",
           t("reportDisclaimer"),
+          t("readinessDisclaimer"),
           "------------------------------------------------------------",
           t("metaReadiness") + " " + formatNum(stats.percent) + "% (" + reportSummaryText.textContent + ")",
           t("metaSourceFile") + " " + (appState.selectedFile ? appState.selectedFile.name + " (" + appState.selectedFile.typeLabel + ")" : t("sampleSourceLabel")),
@@ -3283,6 +4103,9 @@
         renderReviewContext();
         renderChecklist();
         renderReport();
+        if (!reportActionFeedback.classList.contains("hidden")) {
+          reportActionFeedbackText.textContent = t("reportDownloadedMsg");
+        }
       }
 
       // Theme toggle
