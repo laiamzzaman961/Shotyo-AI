@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shotyo AI — Tender Paperwork Check</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      /* Core Palette: Deep Navy, Professional Teal, Cool White, Soft Blue-Grey */
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EBF0F5;
+      --border: #DCE5EE;
+      --border-strong: #B9C8D9;
+
+      --text: #142B4A;
+      --text-muted: #42556E;
+      --text-subtle: #576C86;
+
+      --primary: #142B4A;
+      --primary-hover: #0F213B;
+      --primary-tint: #EAEFF6;
+      --primary-border: #BDCADB;
+
+      --secondary: #0F766E;
+      --secondary-hover: #0D645D;
+      --secondary-ink: #0F766E;
+      --secondary-tint: #ECF6F5;
+      --secondary-border: #B3DAD6;
+
+      /* Status colours: Found (Green), Unsure (Amber), Missing (Red) */
+      --green-bg: #E6F4EC;
+      --green-text: #14532D;
+      --green-border: #A3D4B7;
+
+      --amber-bg: #FEF3C7;
+      --amber-text: #854D0E;
+      --amber-border: #E5B24C;
+      --amber-surface: #FFFBEB;
+
+      --red-bg: #FEE2E2;
+      --red-text: #991B1B;
+      --red-border: #F2A2A2;
+      --error-focus-border: #DC2626;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1626;
+      --surface: #112136;
+      --surface-alt: #182C47;
+      --border: #274060;
+      --border-strong: #3A5A82;
+
+      --text: #F4F7FA;
+      --text-muted: #CBD6E4;
+      --text-subtle: #96AAC2;
+
+      --primary: #142B4A;
+      --primary-hover: #1B3860;
+      --primary-tint: #162B47;
+      --primary-border: #2D4A70;
+
+      --secondary: #0F766E;
+      --secondary-hover: #138A80;
+      --secondary-ink: #56C2B8;
+      --secondary-tint: #0E2B2F;
+      --secondary-border: #1E5A56;
+
+      --green-bg: #0D2E1E;
+      --green-text: #8CE0B0;
+      --green-border: #1E6B43;
+
+      --amber-bg: #352509;
+      --amber-text: #FCD34D;
+      --amber-border: #A16207;
+      --amber-surface: #281D0A;
+
+      --red-bg: #381116;
+      --red-text: #FCA5A5;
+      --red-border: #991B1B;
+      --error-focus-border: #F87171;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--secondary-ink);
+      outline-offset: 2px;
+    }
+
+    .hero-band button:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes screen-fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .screen:not(.hidden) {
+      animation: screen-fade-in 180ms ease-out;
+    }
+
+    /* Prototype notice banner */
+    .proto-banner {
+      background-color: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 6px 16px;
+    }
+
+    .top-bar-wrap {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .top-bar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .brand-btn {
+      background: transparent;
+      border: 0;
+      padding: 2px 0;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .brand-logo-dark {
+      display: none;
+    }
+
+    html[data-theme="dark"] .brand-logo-light {
+      display: none;
+    }
+
+    html[data-theme="dark"] .brand-logo-dark {
+      display: block;
+    }
+
+    .theme-btn {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+      border-color: var(--secondary-ink);
+    }
+
+    .theme-icon-sun {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-icon-moon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-icon-sun {
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--secondary-ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .link-btn:hover {
+      background-color: var(--surface-alt);
+    }
+
+    /* Demo CTA buttons: Professional Teal */
+    .btn-demo {
+      background-color: var(--secondary);
+      color: #ffffff;
+      border: 1px solid var(--secondary);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-demo:hover {
+      background-color: var(--secondary-hover);
+      border-color: var(--secondary-hover);
+    }
+
+    .hero-band .btn-demo {
+      border-color: #2A9D92;
+    }
+
+    .hero-band .btn-demo:hover {
+      border-color: #46B5AA;
+    }
+
+    .btn-demo-sm {
+      padding: 8px 15px;
+      font-size: 0.9375rem;
+    }
+
+    .btn-demo-lg {
+      padding: 15px 26px;
+      font-size: 1.0625rem;
+      border-radius: var(--radius-md);
+      min-height: 54px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-option {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .lang-option:hover:not(.is-active) {
+      color: var(--text);
+    }
+
+    .lang-option.is-active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .lang-option.is-active {
+      background-color: var(--secondary);
+      color: #ffffff;
+    }
+
+    /* History panel */
+    .history-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      animation: screen-fade-in 150ms ease-out;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .history-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-item-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--text);
+    }
+
+    .history-item-meta {
+      font-size: 0.8125rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    /* 4-step progress strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 24px;
+    }
+
+    .step-item {
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      text-align: center;
+      cursor: default;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .step-item.is-clickable {
+      cursor: pointer;
+    }
+
+    .step-item.is-clickable:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item.is-active {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    html[data-theme="dark"] .step-item.is-active {
+      background-color: var(--secondary);
+    }
+
+    .step-item.is-active .step-num {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
+
+    html[data-theme="dark"] .step-item.is-active .step-num {
+      color: var(--secondary);
+    }
+
+    .step-item.is-done {
+      color: var(--secondary-ink);
+      font-weight: 600;
+    }
+
+    .step-item.is-done .step-num {
+      background-color: var(--secondary-tint);
+      color: var(--secondary-ink);
+      border: 1px solid var(--secondary-border);
+    }
+
+    /* Back row */
+    .nav-back-row {
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    /* Shared typography and buttons */
+    .page-heading {
+      margin: 0 0 16px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .page-heading:focus {
+      outline: none;
+    }
+
+    .section-heading {
+      margin: 0 0 24px;
+      font-size: 1.875rem;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background-color: var(--secondary);
+      color: #ffffff;
+      border: 1px solid var(--secondary);
+      border-radius: var(--radius-md);
+      padding: 15px 24px;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary-hover);
+      border-color: var(--secondary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 24px;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-tint);
+    }
+
+    html[data-theme="dark"] .btn-secondary {
+      color: var(--secondary-ink);
+      border-color: var(--secondary-ink);
+    }
+
+    html[data-theme="dark"] .btn-secondary:hover {
+      background-color: var(--secondary-tint);
+    }
+
+    /* Badges: Found (Green), Unsure (Amber), Missing (Red) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-green {
+      background-color: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .badge-orange {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-red {
+      background-color: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    /* Inline status boxes */
+    .status-banner {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-align: left;
+      margin: 14px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: screen-fade-in 150ms ease-out;
+    }
+
+    .status-banner.is-success {
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .status-banner.is-error {
+      background-color: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    .status-banner-title {
+      font-weight: 700;
+    }
+
+    .status-banner-note {
+      font-size: 0.875rem;
+      opacity: 0.95;
+    }
+
+    /* SCREEN 0: LANDING */
+    .band-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 44px 16px;
+    }
+
+    .hero-band {
+      background-color: #142B4A;
+      border-bottom: 1px solid #0E2038;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .hero-band {
+      background-color: #0F213B;
+      border-bottom-color: var(--border);
+    }
+
+    .hero-band .band-inner {
+      padding: 48px 16px 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy .page-heading {
+      color: #ffffff;
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 26px;
+      max-width: 560px;
+      font-size: 1.0625rem;
+      color: #D5E0EC;
+    }
+
+    .hero-preview-card {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(20, 43, 74, 0.14);
+    }
+
+    .hero-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-preview-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .hero-preview-score {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--secondary-ink);
+    }
+
+    .hero-preview-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .hero-preview-fill {
+      width: 60%;
+      height: 100%;
+      background-color: var(--secondary);
+      border-radius: 999px;
+    }
+
+    .hero-preview-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    html[data-theme="dark"] .hero-preview-row {
+      background-color: var(--surface-alt);
+    }
+
+    .band-white {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[data-theme="dark"] .band-white {
+      background-color: var(--bg);
+    }
+
+    .band-teal-light {
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[data-theme="dark"] .band-teal-light {
+      background-color: #0E1C30;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .landing-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: border-color 150ms ease;
+    }
+
+    .band-teal-light .landing-card {
+      background-color: var(--surface);
+    }
+
+    html[data-theme="dark"] .band-white .landing-card,
+    html[data-theme="dark"] .band-teal-light .landing-card {
+      background-color: var(--surface);
+    }
+
+    .landing-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    html[data-theme="dark"] .step-badge {
+      background-color: var(--secondary);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--secondary-tint);
+      border: 1px solid var(--secondary-border);
+      color: var(--secondary-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .sdg-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+    }
+
+    .sdg-box .section-heading {
+      margin-bottom: 10px;
+    }
+
+    .honest-note {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    html[data-theme="dark"] .honest-note {
+      background-color: var(--surface);
+    }
+
+    .landing-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+    }
+
+    /* SCREEN 1: UPLOAD */
+    .upload-container {
+      max-width: 720px;
+      margin: 20px auto 0;
+      text-align: center;
+    }
+
+    .upload-container .page-heading {
+      font-size: 2rem;
+      margin-bottom: 24px;
+    }
+
+    .drop-zone {
+      background-color: var(--surface);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      margin-bottom: 16px;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.is-dragover {
+      border-color: var(--secondary);
+      background-color: var(--secondary-tint);
+    }
+
+    .drop-zone-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background-color: var(--secondary-tint);
+      border: 1px solid var(--secondary-border);
+      color: var(--secondary-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .drop-hint {
+      margin: 0 0 18px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .drop-zone-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .camera-fallback-note {
+      margin: 14px 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-subtle);
+    }
+
+    .selected-file-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .upload-meta {
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 16px 0 8px;
+    }
+
+    .how-it-works {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      margin: 0 0 8px;
+    }
+
+    .privacy-line {
+      color: var(--text-subtle);
+      font-size: 0.875rem;
+      margin: 0 0 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sample-skip-wrap {
+      margin-bottom: 12px;
+    }
+
+    .example-toggle-wrap {
+      margin-top: 4px;
+    }
+
+    .inline-example-card {
+      margin: 14px auto 0;
+      max-width: 520px;
+      text-align: left;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      animation: screen-fade-in 150ms ease-out;
+    }
+
+    /* SCREEN 2: READING */
+    .reading-card {
+      max-width: 540px;
+      margin: 40px auto 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .reading-file-tag {
+      display: inline-block;
+      margin: 8px 0 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .reading-disclaimer {
+      margin: 8px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+    }
+
+    .reading-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 22px;
+    }
+
+    .reading-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      border-radius: 999px;
+    }
+
+    .reading-fill.is-running {
+      animation: read-progress 2s linear forwards;
+    }
+
+    @keyframes read-progress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* SCREEN 3: REVIEW */
+    .review-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .doc-preview,
+    .review-panel {
+      min-width: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .doc-preview-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .demo-source-note {
+      background-color: var(--secondary-tint);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .local-image-preview {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .doc-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      color: var(--text);
+      font-size: 0.9375rem;
+    }
+
+    html[data-theme="dark"] .doc-sheet {
+      background-color: var(--surface-alt);
+      border-color: var(--border);
+    }
+
+    .notice-org {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .notice-memo {
+      font-size: 0.8125rem;
+      color: var(--text-subtle);
+      margin-bottom: 8px;
+    }
+
+    .notice-title {
+      margin: 0 0 14px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notice-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .notice-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .notice-key {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .notice-val {
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .notice-note-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    html[data-theme="dark"] .notice-note-box {
+      background-color: var(--surface);
+    }
+
+    .notice-note-box strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .panel-heading {
+      margin: 0 0 6px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .panel-subnote {
+      margin: 0 0 12px;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+    }
+
+    .confidence-legend {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .field-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: text;
+    }
+
+    .field-card.needs-check {
+      background-color: var(--amber-surface);
+      border: 1.5px solid var(--amber-border);
+      transition: border-color 150ms ease;
+    }
+
+    .field-card.has-error,
+    .field-card.has-error .field-input {
+      border-color: var(--error-focus-border);
+    }
+
+    .field-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .field-input {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color 150ms ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--secondary-ink);
+    }
+
+    html[data-theme="dark"] .field-input {
+      background-color: var(--surface-alt);
+    }
+
+    .field-card.needs-check .field-input {
+      border-color: var(--amber-border);
+    }
+
+    .edit-hint {
+      margin-top: 6px;
+      font-size: 0.8125rem;
+      color: var(--amber-text);
+      font-weight: 500;
+    }
+
+    /* SCREEN 4: CHECKLIST */
+    .checklist-container,
+    .report-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .readiness-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .readiness-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .readiness-score {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .readiness-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .readiness-fill {
+      width: 50%;
+      height: 100%;
+      background-color: var(--secondary);
+      border-radius: 999px;
+      transition: width 180ms ease;
+    }
+
+    .status-legend {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checklist-helper {
+      margin: 0 0 14px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .checklist-items {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .check-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .check-item-name {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .check-item-controls {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-select {
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    html[data-theme="dark"] .status-select {
+      background-color: var(--surface-alt);
+    }
+
+    .check-item-hint {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    /* SCREEN 5: REPORT */
+    .report-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      margin-bottom: 20px;
+    }
+
+    .report-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .report-summary-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .report-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .report-meta-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 6px;
+      margin-bottom: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .report-section-block {
+      margin-top: 18px;
+    }
+
+    .report-issues-heading {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .report-issues-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .report-issue-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .report-empty-note {
+      font-size: 0.9375rem;
+      color: var(--text-subtle);
+      margin: 0;
+    }
+
+    .report-disclaimer {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8125rem;
+      color: var(--text-subtle);
+    }
+
+    .report-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    /* Responsive adjustments */
+    @media (min-width: 640px) {
+      .brand-logo {
+        height: 40px;
+      }
+
+      .top-bar {
+        padding: 16px 24px;
+      }
+
+      .app-shell {
+        padding: 24px 24px 64px;
+      }
+
+      .band-inner {
+        padding: 56px 24px;
+      }
+
+      .hero-band .band-inner {
+        padding: 64px 24px 72px;
+      }
+
+      .hero-copy .page-heading,
+      .upload-container .page-heading {
+        font-size: 2.375rem;
+      }
+
+      .section-heading {
+        font-size: 2.125rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .drop-zone {
+        padding: 44px 36px;
+      }
+
+      .drop-zone-actions {
+        flex-direction: row;
+        max-width: none;
+      }
+
+      .notice-val {
+        text-align: right;
+      }
+
+      .report-actions {
+        flex-direction: row;
+      }
+
+      .report-actions .btn-primary,
+      .report-actions .btn-secondary {
+        flex: 1;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.85fr;
+        gap: 40px;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .review-layout {
+        grid-template-columns: 1.25fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .progress-strip {
+        gap: 4px;
+        padding: 6px;
+      }
+
+      .step-item {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.75rem;
+        padding: 6px 4px;
+      }
+    }
+
+    /* Clean print-to-PDF layout for Screen 5 report */
+    @media print {
+      .proto-banner,
+      .top-bar-wrap,
+      #historyPanel,
+      #progressStrip,
+      #backRow,
+      .report-actions,
+      #reportActionFeedback {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #142B4A !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .app-shell {
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .report-card,
+      .report-meta-box,
+      .report-issue-card {
+        border-color: #DCE5EE !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-banner" role="note" data-i18n="protoBanner">Prototype. Sample data only.</div>
+
+  <div class="top-bar-wrap">
+    <header class="top-bar">
+      <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="Shotyo AI home" data-i18n-aria="homeAria">
+        <!-- Light theme logo -->
+        <svg class="brand-logo brand-logo-light" viewBox="0 0 345 84" role="img" aria-label="Shotyo AI">
+          <rect x="6" y="34" width="16" height="5" rx="2.5" fill="#0F766E" />
+          <rect x="2" y="43" width="20" height="5" rx="2.5" fill="#0F766E" />
+          <rect x="10" y="52" width="12" height="5" rx="2.5" fill="#0F766E" />
+          <path d="M32 12 H58 L72 26 V64 A6 6 0 0 1 66 70 H32 A6 6 0 0 1 26 64 V18 A6 6 0 0 1 32 12 Z" fill="none" stroke="#142B4A" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M58 12 V22 A4 4 0 0 0 62 26 H72 Z" fill="#0F766E" />
+          <rect x="35" y="25" width="18" height="4.5" rx="2.25" fill="#142B4A" />
+          <rect x="35" y="34" width="24" height="4.5" rx="2.25" fill="#142B4A" />
+          <rect x="35" y="43" width="14" height="4.5" rx="2.25" fill="#142B4A" />
+          <circle cx="64" cy="54" r="18" fill="#ffffff" />
+          <circle cx="64" cy="54" r="15" fill="none" stroke="#142B4A" stroke-width="4.5" />
+          <line x1="75" y1="65" x2="85" y2="75" stroke="#142B4A" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M57 54.5 L62 59.5 L72 49.5" fill="none" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="98" y="57" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="42" font-weight="700" letter-spacing="-0.8"><tspan fill="#142B4A">Shotyo </tspan><tspan fill="#0F766E">AI</tspan></text>
+        </svg>
+
+        <!-- Dark theme logo -->
+        <svg class="brand-logo brand-logo-dark" viewBox="0 0 345 84" role="img" aria-label="Shotyo AI">
+          <rect x="6" y="34" width="16" height="5" rx="2.5" fill="#56C2B8" />
+          <rect x="2" y="43" width="20" height="5" rx="2.5" fill="#56C2B8" />
+          <rect x="10" y="52" width="12" height="5" rx="2.5" fill="#56C2B8" />
+          <path d="M32 12 H58 L72 26 V64 A6 6 0 0 1 66 70 H32 A6 6 0 0 1 26 64 V18 A6 6 0 0 1 32 12 Z" fill="none" stroke="#F4F7FA" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M58 12 V22 A4 4 0 0 0 62 26 H72 Z" fill="#56C2B8" />
+          <rect x="35" y="25" width="18" height="4.5" rx="2.25" fill="#F4F7FA" />
+          <rect x="35" y="34" width="24" height="4.5" rx="2.25" fill="#F4F7FA" />
+          <rect x="35" y="43" width="14" height="4.5" rx="2.25" fill="#F4F7FA" />
+          <circle cx="64" cy="54" r="18" fill="#112136" />
+          <circle cx="64" cy="54" r="15" fill="none" stroke="#F4F7FA" stroke-width="4.5" />
+          <line x1="75" y1="65" x2="85" y2="75" stroke="#F4F7FA" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M57 54.5 L62 59.5 L72 49.5" fill="none" stroke="#56C2B8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="98" y="57" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="42" font-weight="700" letter-spacing="-0.8"><tspan fill="#F4F7FA">Shotyo </tspan><tspan fill="#56C2B8">AI</tspan></text>
+        </svg>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" id="headerDemoBtn" class="btn-demo btn-demo-sm">
+          <span data-i18n="tryFreeDemo">Try free demo</span>
+        </button>
+
+        <button type="button" id="historyBtn" class="link-btn hidden" aria-expanded="false" aria-controls="historyPanel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span data-i18n="history">History</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Switch theme" aria-pressed="false" title="Switch light/dark theme" data-i18n-aria="themeAria" data-i18n-title="themeTitle">
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <div class="lang-toggle" role="group" aria-label="Language switch" data-i18n-aria="langAria">
+          <button type="button" id="langEnBtn" class="lang-option is-active" aria-pressed="true">English</button>
+          <button type="button" id="langBnBtn" class="lang-option" aria-pressed="false">বাংলা</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- SCREEN 0: LANDING -->
+  <main id="screen0" class="screen">
+    <section class="hero-band">
+      <div class="band-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="page-heading" tabindex="-1" data-i18n="heroHeadline">Check your tender paperwork before you submit</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">Small suppliers in Bangladesh often lose valid bids over a single missing certificate or misread deadline.</p>
+            <button type="button" id="heroDemoBtn" class="btn-demo btn-demo-lg">
+              <span data-i18n="tryFreeDemo">Try free demo</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+
+          <aside class="hero-preview-card" aria-label="Sample checklist preview" data-i18n-aria="heroPreviewAria">
+            <div class="hero-preview-top">
+              <span class="hero-preview-title" data-i18n="heroPreviewTitle">Sample check preview</span>
+              <span class="hero-preview-score" data-i18n="heroPreviewScore">60% ready</span>
+            </div>
+            <div class="hero-preview-track" aria-hidden="true">
+              <div class="hero-preview-fill"></div>
+            </div>
+            <div class="hero-preview-list">
+              <div class="hero-preview-row">
+                <span data-i18n="itemTrade">Trade licence</span>
+                <span class="badge badge-green" data-i18n="statusFound">Found</span>
+              </div>
+              <div class="hero-preview-row">
+                <span data-i18n="itemVat">VAT registration</span>
+                <span class="badge badge-orange" data-i18n="statusUnsure">Unsure</span>
+              </div>
+              <div class="hero-preview-row">
+                <span data-i18n="itemBidSec">Bid security</span>
+                <span class="badge badge-red" data-i18n="statusMissing">Missing</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="band-inner">
+        <h2 class="section-heading" data-i18n="problemHeading">The problem</h2>
+        <div class="grid-3">
+          <div class="landing-card">
+            <h3 class="card-title" data-i18n="prob1Title">Dense tender notices</h3>
+            <p class="card-body" data-i18n="prob1Body">Key dates, bid security amounts, and attachment lists are buried across long Bangla and English pages.</p>
+          </div>
+          <div class="landing-card">
+            <h3 class="card-title" data-i18n="prob2Title">Last-minute manual checks</h3>
+            <p class="card-body" data-i18n="prob2Body">Small teams check Trade Licence, TIN, VAT, and experience letters by hand right before the deadline.</p>
+          </div>
+          <div class="landing-card">
+            <h3 class="card-title" data-i18n="prob3Title">Bids rejected on paperwork</h3>
+            <p class="card-body" data-i18n="prob3Body">One missing or unreadable attachment can disqualify an otherwise competitive supplier bid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-teal-light">
+      <div class="band-inner">
+        <h2 class="section-heading" data-i18n="howItWorksHeading">How it works</h2>
+        <div class="grid-4">
+          <div class="landing-card">
+            <div class="step-badge" data-i18n="num1">1</div>
+            <h3 class="card-title" data-i18n="stepUpload">Upload</h3>
+            <p class="card-body" data-i18n="how1Body">Add a tender PDF or a clear photo of the notice.</p>
+          </div>
+          <div class="landing-card">
+            <div class="step-badge" data-i18n="num2">2</div>
+            <h3 class="card-title" data-i18n="stepReview">Review</h3>
+            <p class="card-body" data-i18n="how2Body">Check extracted requirements and edit any uncertain field.</p>
+          </div>
+          <div class="landing-card">
+            <div class="step-badge" data-i18n="num3">3</div>
+            <h3 class="card-title" data-i18n="stepChecklist">Checklist</h3>
+            <p class="card-body" data-i18n="how3Body">See which certificates are found, unsure, or missing.</p>
+          </div>
+          <div class="landing-card">
+            <div class="step-badge" data-i18n="num4">4</div>
+            <h3 class="card-title" data-i18n="stepReport">Report</h3>
+            <p class="card-body" data-i18n="how4Body">Get a clear readiness summary before you submit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="band-inner">
+        <h2 class="section-heading" data-i18n="featuresHeading">Features</h2>
+        <div class="grid-3">
+          <div class="landing-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="feat1Title">Document reading</h3>
+            <p class="card-body" data-i18n="feat1Body">Reads tender notices in Bangla or English quickly.</p>
+          </div>
+
+          <div class="landing-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="feat2Title">Key details extraction</h3>
+            <p class="card-body" data-i18n="feat2Body">Pulls Tender ID, procuring entity, deadline, amount, and bid security.</p>
+          </div>
+
+          <div class="landing-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="feat3Title">Checklist check</h3>
+            <p class="card-body" data-i18n="feat3Body">Checks your paperwork against required supplier documents.</p>
+          </div>
+
+          <div class="landing-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="feat4Title">Confidence highlights</h3>
+            <p class="card-body" data-i18n="feat4Body">Marks uncertain values so you can review and edit them.</p>
+          </div>
+
+          <div class="landing-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="feat5Title">Photo capture planned</h3>
+            <p class="card-body" data-i18n="feat5Body">Phone camera capture with blur warnings planned for field suppliers.</p>
+          </div>
+
+          <div class="landing-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="feat6Title">Report download</h3>
+            <p class="card-body" data-i18n="feat6Body">Builds a simple action summary listing every gap before submission.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-teal-light">
+      <div class="band-inner">
+        <div class="sdg-box">
+          <h2 class="section-heading" data-i18n="sdgHeading">Supporting SDG 9.3</h2>
+          <p class="card-body" data-i18n="sdgBody">UN Sustainable Development Goal Target 9.3 aims to increase the access of small-scale enterprises to value chains and markets. Helping small Bangladeshi suppliers avoid paperwork errors makes public procurement fairer and more accessible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="band-inner">
+        <div class="honest-note" role="note" data-i18n="honestNote">
+          Round 1 prototype. All data is fictional. No pilot has been run, so we claim no results.
+        </div>
+
+        <footer class="landing-footer">
+          <span>[ThinkTank]</span>
+          <span data-i18n="mitLicense">MIT License</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div id="demoShell" class="app-shell hidden">
+    <section id="historyPanel" class="history-panel hidden" aria-label="Past checks" data-i18n-aria="historyAria">
+      <div class="history-header">
+        <h2 class="history-title" data-i18n="historyTitle">Past checks</h2>
+        <button type="button" id="closeHistoryBtn" class="link-btn" data-i18n="closeBtn">Close</button>
+      </div>
+      <ul class="history-list">
+        <li class="history-item">
+          <div>
+            <div class="history-item-title" data-i18n="hist1Title">e-GP/2026/RHD-08411 — Road Repair Materials</div>
+            <div class="history-item-meta" data-i18n="hist1Date">Checked 28 Apr 2026</div>
+          </div>
+          <span class="badge badge-green" data-i18n="ready100">100% ready</span>
+        </li>
+        <li class="history-item">
+          <div>
+            <div class="history-item-title" data-i18n="hist2Title">e-GP/2026/DPHE-05190 — Tube Well Supply</div>
+            <div class="history-item-meta" data-i18n="hist2Date">Checked 19 Apr 2026</div>
+          </div>
+          <span class="badge badge-orange" data-i18n="ready80">80% ready</span>
+        </li>
+        <li class="history-item">
+          <div>
+            <div class="history-item-title" data-i18n="hist3Title">e-GP/2026/PWD-03924 — School Furniture Lot 2</div>
+            <div class="history-item-meta" data-i18n="hist3Date">Checked 04 Apr 2026</div>
+          </div>
+          <span class="badge badge-red" data-i18n="ready40">40% ready</span>
+        </li>
+      </ul>
+    </section>
+
+    <nav id="progressStrip" class="progress-strip" aria-label="Check steps" data-i18n-aria="stepsAria">
+      <button type="button" class="step-item is-active" data-step="1">
+        <span class="step-num" data-i18n="num1">1</span>
+        <span data-i18n="stepUpload">Upload</span>
+      </button>
+      <button type="button" class="step-item" data-step="2">
+        <span class="step-num" data-i18n="num2">2</span>
+        <span data-i18n="stepReview">Review</span>
+      </button>
+      <button type="button" class="step-item" data-step="3">
+        <span class="step-num" data-i18n="num3">3</span>
+        <span data-i18n="stepChecklist">Checklist</span>
+      </button>
+      <button type="button" class="step-item" data-step="4">
+        <span class="step-num" data-i18n="num4">4</span>
+        <span data-i18n="stepReport">Report</span>
+      </button>
+    </nav>
+
+    <div id="backRow" class="nav-back-row">
+      <button type="button" id="backBtn" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span data-i18n="back">Back</span>
+      </button>
+    </div>
+
+    <!-- SCREEN 1: UPLOAD -->
+    <section id="screen1" class="screen hidden">
+      <div class="upload-container">
+        <h1 class="page-heading" tabindex="-1" data-i18n="uploadHeadline">Check your tender paperwork before you submit</h1>
+
+        <input type="file" id="fileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" hidden />
+        <input type="file" id="cameraInput" accept="image/jpeg,image/png,image/webp,image/*" capture="environment" hidden />
+
+        <div id="dropZone" class="drop-zone">
+          <div class="drop-zone-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <polyline points="9 15 12 12 15 15" />
+            </svg>
+          </div>
+
+          <p id="dropHint" class="drop-hint" data-i18n="dropHint">Choose or drop a PDF, JPG, PNG, or WebP file (up to 15 MB).</p>
+
+          <div class="drop-zone-actions">
+            <button type="button" id="uploadFileBtn" class="btn-primary" aria-describedby="dropHint uploadMetaText">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span data-i18n="uploadFileBtn">Upload file</span>
+            </button>
+
+            <button type="button" id="takePhotoBtn" class="btn-secondary" aria-describedby="cameraFallbackNote">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span data-i18n="takePhotoBtn">Take photo</span>
+            </button>
+          </div>
+
+          <p id="cameraFallbackNote" class="camera-fallback-note" data-i18n="cameraFallbackNote">Take photo opens your camera on mobile, or lets you pick an image on desktop.</p>
+        </div>
+
+        <div id="uploadErrorBox" class="status-banner is-error hidden" role="alert">
+          <div class="status-banner-title" id="uploadErrorText"></div>
+        </div>
+
+        <div id="uploadSuccessBox" class="status-banner is-success hidden" role="status">
+          <div class="status-banner-title" id="uploadSuccessTitle"></div>
+          <div class="status-banner-note" id="uploadSuccessMeta"></div>
+          <div class="status-banner-note" data-i18n="demoNotAnalyzedNote">Selected locally in your browser only. Your file was not uploaded or analysed; continuing shows fictional sample tender data.</div>
+          <div class="selected-file-actions">
+            <button type="button" id="startDemoCheckBtn" class="btn-primary">
+              <span data-i18n="startDemoCheckBtn">Continue with sample check</span>
+            </button>
+            <button type="button" id="clearFileBtn" class="link-btn" data-i18n="clearFileBtn">Clear file</button>
+          </div>
+        </div>
+
+        <div class="sample-skip-wrap">
+          <button type="button" id="useSampleNoticeBtn" class="link-btn" data-i18n="useSampleNoticeBtn">Or try demo with sample tender notice</button>
+        </div>
+
+        <p id="uploadMetaText" class="upload-meta" data-i18n="uploadMeta">PDF or photo. Bangla or English.</p>
+        <p class="how-it-works" data-i18n="uploadFlowLine">Upload, review, check, download.</p>
+        <p class="privacy-line">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span data-i18n="privacyLine">Your documents are not shared.</span>
+        </p>
+
+        <div class="example-toggle-wrap">
+          <button type="button" id="photoExampleBtn" class="link-btn" aria-expanded="false" aria-controls="photoExampleCard" data-i18n="photoExampleBtn">
+            See photo check example
+          </button>
+
+          <div id="photoExampleCard" class="inline-example-card hidden" role="status">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span data-i18n="photoExampleMsg">This photo is too blurry. Please retake it in good light.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: READING -->
+    <section id="screen2" class="screen hidden" aria-live="polite">
+      <div class="reading-card">
+        <h1 class="page-heading" tabindex="-1" data-i18n="readingHeading">Reading your document...</h1>
+        <div id="readingFileTag" class="reading-file-tag"></div>
+        <p class="how-it-works" data-i18n="readingSub">Preparing fictional sample tender fields and checklist for demonstration.</p>
+        <p class="reading-disclaimer" data-i18n="readingDisclaimer">Demo mode: no real OCR, AI, or server upload is running.</p>
+        <div class="reading-track" role="progressbar" aria-label="Loading demo sample" aria-valuemin="0" aria-valuemax="100" data-i18n-aria="readingAria">
+          <div id="readingFill" class="reading-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: REVIEW -->
+    <section id="screen3" class="screen hidden">
+      <h1 class="page-heading" tabindex="-1" data-i18n="reviewHeading">Review extracted details</h1>
+
+      <div class="review-layout">
+        <div class="doc-preview">
+          <div class="doc-preview-label" data-i18n="docPreviewLabel">Fictional sample tender notice</div>
+          <div id="reviewFileNote" class="demo-source-note"></div>
+          <img id="localImagePreview" class="local-image-preview hidden" alt="Selected document preview" />
+
+          <div class="doc-sheet" aria-label="Sample tender notice document" data-i18n-aria="docSheetAria">
+            <div class="notice-org" data-i18n="noticeOrg">Government of the People's Republic of Bangladesh</div>
+            <div class="notice-memo" data-i18n="noticeMemo">Memo No: 46.02.0000.000.14.026.26-1048 · Method: OTM (National e-GP)</div>
+            <h2 class="notice-title" data-i18n="noticeTitle">Invitation for Tenders (IFT) — Office &amp; Field Equipment</h2>
+
+            <div class="notice-grid">
+              <div class="notice-row">
+                <span class="notice-key" data-i18n="fieldTenderId">Tender ID</span>
+                <span class="notice-val">e-GP/2026/LGED-10482</span>
+              </div>
+              <div class="notice-row">
+                <span class="notice-key" data-i18n="fieldEntity">Procuring entity</span>
+                <span class="notice-val" data-i18n="noticeEntityVal">Local Government Engineering Department (LGED)</span>
+              </div>
+              <div class="notice-row">
+                <span class="notice-key" data-i18n="noticeDeadlineKey">Submission Deadline</span>
+                <span class="notice-val">28 December 2026, 2:00 PM</span>
+              </div>
+              <div class="notice-row">
+                <span class="notice-key" data-i18n="fieldAmount">Estimated amount</span>
+                <span class="notice-val">BDT 24,50,000</span>
+              </div>
+              <div class="notice-row">
+                <span class="notice-key" data-i18n="fieldBidSec">Bid security</span>
+                <span class="notice-val">BDT 65,000 (Pay Order / Bank Guarantee)</span>
+              </div>
+            </div>
+
+            <div class="notice-note-box">
+              <strong data-i18n="noticeReqTitle">Required Supplier Documents</strong>
+              <span data-i18n="noticeReqBody">Valid FY 2025–26 Trade Licence, e-TIN Certificate, VAT / BIN Registration (Mushak-2.3), Bid Security receipt, and at least one prior supply Experience Certificate.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="review-panel" aria-label="Required by this tender" data-i18n-aria="reviewPanelAria">
+          <h2 class="panel-heading" data-i18n="reviewPanelTitle">Required by this tender</h2>
+          <p class="panel-subnote" data-i18n="reviewSubnote">Sample demo values — click any field to edit before continuing.</p>
+
+          <div class="confidence-legend" role="note">
+            <div><strong data-i18n="confLegendTitle">Confidence guide:</strong> <span data-i18n="confLegendBody">High = clearly matched · Medium = check date/wording · Low = uncertain scan, verify carefully.</span></div>
+          </div>
+
+          <div class="field-list">
+            <div class="field-card" data-edit-target="inputTenderId">
+              <div class="field-top">
+                <label class="field-label" for="inputTenderId" data-i18n="fieldTenderId">Tender ID</label>
+                <span class="badge badge-green" data-i18n="confHigh" title="Clearly matched in sample notice">High</span>
+              </div>
+              <input id="inputTenderId" class="field-input" type="text" value="e-GP/2026/LGED-10482" />
+            </div>
+
+            <div class="field-card" data-edit-target="inputEntity">
+              <div class="field-top">
+                <label class="field-label" for="inputEntity" data-i18n="fieldEntity">Procuring entity</label>
+                <span class="badge badge-green" data-i18n="confHigh" title="Clearly matched in sample notice">High</span>
+              </div>
+              <input id="inputEntity" class="field-input" type="text" value="Local Government Engineering Department (LGED)" />
+            </div>
+
+            <div class="field-card needs-check" data-edit-target="inputDeadline">
+              <div class="field-top">
+                <label class="field-label" for="inputDeadline" data-i18n="fieldDeadline">Deadline</label>
+                <div class="field-badges">
+                  <span class="badge badge-orange" data-i18n="pleaseCheck">Please check</span>
+                  <span class="badge badge-orange" data-i18n="confMedium" title="Verify date and cut-off time">Medium</span>
+                </div>
+              </div>
+              <input id="inputDeadline" class="field-input" type="text" value="28 December 2026, 2:00 PM" />
+              <div class="edit-hint" data-i18n="editHintMedium">Medium confidence — verify date &amp; time, click to edit</div>
+            </div>
+
+            <div class="field-card" data-edit-target="inputAmount">
+              <div class="field-top">
+                <label class="field-label" for="inputAmount" data-i18n="fieldAmount">Estimated amount</label>
+                <span class="badge badge-green" data-i18n="confHigh" title="Clearly matched in sample notice">High</span>
+              </div>
+              <input id="inputAmount" class="field-input" type="text" value="BDT 24,50,000" />
+            </div>
+
+            <div class="field-card needs-check" data-edit-target="inputBidSecurity">
+              <div class="field-top">
+                <label class="field-label" for="inputBidSecurity" data-i18n="fieldBidSec">Bid security</label>
+                <div class="field-badges">
+                  <span class="badge badge-orange" data-i18n="pleaseCheck">Please check</span>
+                  <span class="badge badge-red" data-i18n="confLow" title="Uncertain figure or payment instrument">Low</span>
+                </div>
+              </div>
+              <input id="inputBidSecurity" class="field-input" type="text" value="BDT 65,000 (Pay Order)" />
+              <div class="edit-hint" data-i18n="editHintLow">Low confidence — confirm exact amount &amp; payment type, click to edit</div>
+            </div>
+          </div>
+
+          <div id="reviewErrorBox" class="status-banner is-error hidden" role="alert">
+            <div class="status-banner-title" id="reviewErrorText"></div>
+          </div>
+
+          <button type="button" id="confirmFieldsBtn" class="btn-primary full-width">
+            <span data-i18n="confirmFieldsBtn">Confirm fields</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: CHECKLIST -->
+    <section id="screen4" class="screen hidden">
+      <div class="checklist-container">
+        <h1 class="page-heading" tabindex="-1" data-i18n="checklistHeading">Found in your documents</h1>
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <p id="checklistScoreText" class="readiness-score">50% ready</p>
+            <span id="checklistAttentionBadge" class="badge badge-orange">3 of 5 need attention</span>
+          </div>
+          <div id="checklistProgressBar" class="readiness-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Tender readiness" data-i18n-aria="readinessAria">
+            <div id="checklistProgressFill" class="readiness-fill"></div>
+          </div>
+        </div>
+
+        <div class="status-legend" role="note">
+          <div class="legend-item">
+            <span class="badge badge-green" data-i18n="statusFound">Found</span>
+            <span data-i18n="legendFound">Document detected and ready to include in your bid.</span>
+          </div>
+          <div class="legend-item">
+            <span class="badge badge-orange" data-i18n="statusUnsure">Unsure</span>
+            <span data-i18n="legendUnsure">Partially matched or unclear scan — check before submitting.</span>
+          </div>
+          <div class="legend-item">
+            <span class="badge badge-red" data-i18n="statusMissing">Missing</span>
+            <span data-i18n="legendMissing">Required by the tender, not yet found in your paperwork.</span>
+          </div>
+        </div>
+
+        <p class="checklist-helper" data-i18n="checklistHelper">Fictional sample checklist. Change any item status below to test how readiness and the report update.</p>
+
+        <div id="checklistItemsContainer" class="checklist-items"></div>
+
+        <button type="button" id="continueReportBtn" class="btn-primary full-width">
+          <span data-i18n="continueReportBtn">Continue to report</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: REPORT -->
+    <section id="screen5" class="screen hidden">
+      <div class="report-container">
+        <h1 class="page-heading" tabindex="-1" data-i18n="reportHeading">Tender check report</h1>
+
+        <div class="report-card">
+          <div class="report-header-row">
+            <p id="reportSummaryText" class="report-summary-text">2 found, 1 unsure, 2 missing</p>
+            <span id="reportVerdictBadge" class="badge badge-red">Action required</span>
+          </div>
+
+          <div class="report-pills">
+            <span id="pillFound" class="badge badge-green">2 found</span>
+            <span id="pillUnsure" class="badge badge-orange">1 unsure</span>
+            <span id="pillMissing" class="badge badge-red">2 missing</span>
+          </div>
+
+          <div id="reportMetaBox" class="report-meta-box"></div>
+
+          <div class="report-section-block">
+            <h2 id="reportIssuesHeading" class="report-issues-heading" data-i18n="reportIssuesTitle">Items needing attention</h2>
+            <div id="reportIssuesList" class="report-issues-list"></div>
+          </div>
+
+          <div class="report-section-block">
+            <h2 class="report-issues-heading" data-i18n="reportFoundTitle">Verified documents</h2>
+            <div id="reportFoundList" class="report-issues-list"></div>
+          </div>
+
+          <p class="report-disclaimer" data-i18n="reportDisclaimer">Demo report generated from fictional sample data and user edits. No real OCR or AI verification was performed.</p>
+        </div>
+
+        <div id="reportActionFeedback" class="status-banner is-success hidden" role="status">
+          <div class="status-banner-title" id="reportActionFeedbackText"></div>
+        </div>
+
+        <div class="report-actions">
+          <button type="button" id="downloadReportBtn" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="downloadReportBtn">Download report</span>
+          </button>
+
+          <button type="button" id="printReportBtn" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span data-i18n="printReportBtn">Print / Save PDF</span>
+          </button>
+
+          <button type="button" id="checkAnotherBtn" class="btn-secondary">
+            <span data-i18n="checkAnotherBtn">Check another document</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var MAX_FILE_BYTES = 15 * 1024 * 1024;
+      var ACCEPTED_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+      var ACCEPTED_EXTS = [".pdf", ".jpg", ".jpeg", ".png", ".webp"];
+
+      var translations = {
+        en: {
+          docTitle: "Shotyo AI — Tender Paperwork Check",
+          protoBanner: "Prototype. Sample data only.",
+          homeAria: "Shotyo AI home",
+          themeAria: "Switch theme",
+          themeTitle: "Switch light/dark theme",
+          langAria: "Language switch",
+          heroPreviewAria: "Sample checklist preview",
+          historyAria: "Past checks",
+          stepsAria: "Check steps",
+          readingAria: "Loading demo sample",
+          readinessAria: "Tender readiness",
+          docSheetAria: "Sample tender notice document",
+          reviewPanelAria: "Required by this tender",
+          previewAlt: "Selected document preview",
+          tryFreeDemo: "Try free demo",
+          heroHeadline: "Check your tender paperwork before you submit",
+          heroSubtitle: "Small suppliers in Bangladesh often lose valid bids over a single missing certificate or misread deadline.",
+          heroPreviewTitle: "Sample check preview",
+          heroPreviewScore: "60% ready",
+          problemHeading: "The problem",
+          prob1Title: "Dense tender notices",
+          prob1Body: "Key dates, bid security amounts, and attachment lists are buried across long Bangla and English pages.",
+          prob2Title: "Last-minute manual checks",
+          prob2Body: "Small teams check Trade Licence, TIN, VAT, and experience letters by hand right before the deadline.",
+          prob3Title: "Bids rejected on paperwork",
+          prob3Body: "One missing or unreadable attachment can disqualify an otherwise competitive supplier bid.",
+          howItWorksHeading: "How it works",
+          how1Body: "Add a tender PDF or a clear photo of the notice.",
+          how2Body: "Check extracted requirements and edit any uncertain field.",
+          how3Body: "See which certificates are found, unsure, or missing.",
+          how4Body: "Get a clear readiness summary before you submit.",
+          featuresHeading: "Features",
+          feat1Title: "Document reading",
+          feat1Body: "Reads tender notices in Bangla or English quickly.",
+          feat2Title: "Key details extraction",
+          feat2Body: "Pulls Tender ID, procuring entity, deadline, amount, and bid security.",
+          feat3Title: "Checklist check",
+          feat3Body: "Checks your paperwork against required supplier documents.",
+          feat4Title: "Confidence highlights",
+          feat4Body: "Marks uncertain values so you can review and edit them.",
+          feat5Title: "Photo capture planned",
+          feat5Body: "Phone camera capture with blur warnings planned for field suppliers.",
+          feat6Title: "Report download",
+          feat6Body: "Builds a simple action summary listing every gap before submission.",
+          sdgHeading: "Supporting SDG 9.3",
+          sdgBody: "UN Sustainable Development Goal Target 9.3 aims to increase the access of small-scale enterprises to value chains and markets. Helping small Bangladeshi suppliers avoid paperwork errors makes public procurement fairer and more accessible.",
+          honestNote: "Round 1 prototype. All data is fictional. No pilot has been run, so we claim no results.",
+          mitLicense: "MIT License",
+          history: "History",
+          historyTitle: "Past checks",
+          closeBtn: "Close",
+          hist1Title: "e-GP/2026/RHD-08411 — Road Repair Materials",
+          hist1Date: "Checked 28 Apr 2026",
+          hist2Title: "e-GP/2026/DPHE-05190 — Tube Well Supply",
+          hist2Date: "Checked 19 Apr 2026",
+          hist3Title: "e-GP/2026/PWD-03924 — School Furniture Lot 2",
+          hist3Date: "Checked 04 Apr 2026",
+          ready100: "100% ready",
+          ready80: "80% ready",
+          ready40: "40% ready",
+          num1: "1",
+          num2: "2",
+          num3: "3",
+          num4: "4",
+          stepUpload: "Upload",
+          stepReview: "Review",
+          stepChecklist: "Checklist",
+          stepReport: "Report",
+          back: "Back",
+          uploadHeadline: "Check your tender paperwork before you submit",
+          dropHint: "Choose or drop a PDF, JPG, PNG, or WebP file (up to 15 MB).",
+          uploadFileBtn: "Upload file",
+          takePhotoBtn: "Take photo",
+          cameraFallbackNote: "Take photo opens your camera on mobile, or lets you pick an image on desktop.",
+          demoNotAnalyzedNote: "Selected locally in your browser only. Your file was not uploaded or analysed; continuing shows fictional sample tender data.",
+          startDemoCheckBtn: "Continue with sample check",
+          clearFileBtn: "Clear file",
+          useSampleNoticeBtn: "Or try demo with sample tender notice",
+          uploadMeta: "PDF or photo. Bangla or English.",
+          uploadFlowLine: "Upload, review, check, download.",
+          privacyLine: "Your documents are not shared.",
+          photoExampleBtn: "See photo check example",
+          photoExampleMsg: "This photo is too blurry. Please retake it in good light.",
+          errUnsupportedType: "Unsupported file type. Please choose a PDF, JPG, PNG, or WebP file.",
+          errEmptyFile: "This file appears to be empty (0 bytes). Please choose a valid file.",
+          errTooLarge: "File is too large ({size}). Please choose a file under 15 MB.",
+          fileSelectedTitle: "File selected: {name}",
+          fileSelectedMeta: "Type: {type} · Size: {size} · Source: {source}",
+          sourcePicker: "File picker",
+          sourceDrop: "Drag & drop",
+          sourceCamera: "Camera / image upload",
+          sampleSourceLabel: "Fictional sample tender notice (no file selected)",
+          readingHeading: "Reading your document...",
+          readingSub: "Preparing fictional sample tender fields and checklist for demonstration.",
+          readingDisclaimer: "Demo mode: no real OCR, AI, or server upload is running.",
+          reviewHeading: "Review extracted details",
+          docPreviewLabel: "Fictional sample tender notice",
+          demoReviewFileBanner: "Local file: {name} ({size}) — not analysed; fictional sample notice shown below.",
+          demoReviewSampleBanner: "Showing fictional sample tender notice for demonstration.",
+          noticeOrg: "Government of the People's Republic of Bangladesh",
+          noticeMemo: "Memo No: 46.02.0000.000.14.026.26-1048 · Method: OTM (National e-GP)",
+          noticeTitle: "Invitation for Tenders (IFT) — Office & Field Equipment",
+          noticeEntityVal: "Local Government Engineering Department (LGED)",
+          noticeDeadlineKey: "Submission Deadline",
+          noticeReqTitle: "Required Supplier Documents",
+          noticeReqBody: "Valid FY 2025–26 Trade Licence, e-TIN Certificate, VAT / BIN Registration (Mushak-2.3), Bid Security receipt, and at least one prior supply Experience Certificate.",
+          reviewPanelTitle: "Required by this tender",
+          reviewSubnote: "Sample demo values — click any field to edit before continuing.",
+          confLegendTitle: "Confidence guide:",
+          confLegendBody: "High = clearly matched · Medium = check date/wording · Low = uncertain scan, verify carefully.",
+          fieldTenderId: "Tender ID",
+          fieldEntity: "Procuring entity",
+          fieldDeadline: "Deadline",
+          fieldAmount: "Estimated amount",
+          fieldBidSec: "Bid security",
+          confHigh: "High",
+          confMedium: "Medium",
+          confLow: "Low",
+          pleaseCheck: "Please check",
+          editHintMedium: "Medium confidence — verify date & time, click to edit",
+          editHintLow: "Low confidence — confirm exact amount & payment type, click to edit",
+          errEmptyFields: "Please fill in all tender fields before continuing.",
+          confirmFieldsBtn: "Confirm fields",
+          checklistHeading: "Found in your documents",
+          legendFound: "Document detected and ready to include in your bid.",
+          legendUnsure: "Partially matched or unclear scan — check before submitting.",
+          legendMissing: "Required by the tender, not yet found in your paperwork.",
+          checklistHelper: "Fictional sample checklist. Change any item status below to test how readiness and the report update.",
+          itemTrade: "Trade licence",
+          itemTin: "TIN certificate",
+          itemVat: "VAT registration",
+          itemBidSec: "Bid security",
+          itemExp: "Experience certificate",
+          statusFound: "Found",
+          statusUnsure: "Unsure",
+          statusMissing: "Missing",
+          hintTrade: "Ensure your updated FY 2025–26 City Corporation or Pourashava Trade Licence matches your firm's legal name.",
+          hintTin: "Attach your e-TIN certificate with the 12-digit TIN and taxpayer name clearly readable.",
+          hintVat: "Add your 13-digit VAT/BIN registration certificate (Mushak-2.3) with issue details clearly visible.",
+          hintBidSec: "Attach a scanned Pay Order or Bank Guarantee for {bidSec} issued in favour of the Procuring Entity.",
+          hintExp: "Upload a signed Completion Certificate from a similar supply contract meeting the tender's minimum value.",
+          continueReportBtn: "Continue to report",
+          reportHeading: "Tender check report",
+          verdictReady: "Ready to submit",
+          verdictReview: "Needs review before submission",
+          verdictIncomplete: "Action required before submission",
+          metaTenderId: "Tender ID:",
+          metaEntity: "Procuring entity:",
+          metaDeadline: "Deadline:",
+          metaAmount: "Estimated amount:",
+          metaBidSec: "Bid security:",
+          metaReadiness: "Readiness score:",
+          metaSourceFile: "Selected file (demo):",
+          metaGeneratedAt: "Generated (local):",
+          reportIssuesTitle: "Items needing attention",
+          reportFoundTitle: "Verified documents",
+          reportNoneFound: "No documents are marked as Found yet.",
+          reportAllClear: "All required documents are marked as Found in this demo.",
+          reportDisclaimer: "Demo report generated from fictional sample data and user edits. No real OCR or AI verification was performed.",
+          downloadReportBtn: "Download report",
+          printReportBtn: "Print / Save PDF",
+          checkAnotherBtn: "Check another document",
+          reportDownloadedMsg: "Downloaded report as shotyo-ai-demo-report.txt (sample demo data)."
+        },
+        bn: {
+          docTitle: "Shotyo AI — টেন্ডারের কাগজপত্র যাচাই",
+          protoBanner: "প্রোটোটাইপ। শুধুমাত্র নমুনা তথ্য।",
+          homeAria: "Shotyo AI হোম",
+          themeAria: "থিম পরিবর্তন করুন",
+          themeTitle: "লাইট/ডার্ক থিম পরিবর্তন করুন",
+          langAria: "ভাষা পরিবর্তন",
+          heroPreviewAria: "নমুনা চেকলিস্ট প্রিভিউ",
+          historyAria: "পূর্বের যাচাইসমূহ",
+          stepsAria: "যাচাইয়ের ধাপসমূহ",
+          readingAria: "ডেমো নমুনা লোড হচ্ছে",
+          readinessAria: "টেন্ডার প্রস্তুতির হার",
+          docSheetAria: "নমুনা দরপত্র বিজ্ঞপ্তির পাতা",
+          reviewPanelAria: "এই টেন্ডারের জন্য প্রয়োজনীয়",
+          previewAlt: "নির্বাচিত নথির প্রিভিউ",
+          tryFreeDemo: "বিনামূল্যে ডেমো দেখুন",
+          heroHeadline: "জমা দেওয়ার আগে আপনার টেন্ডারের কাগজপত্র যাচাই করুন",
+          heroSubtitle: "বাংলাদেশের ক্ষুদ্র সরবরাহকারীরা প্রায়ই একটি সনদ না থাকা বা শেষ তারিখ ভুল বোঝার কারণে বৈধ দরপত্র হারান।",
+          heroPreviewTitle: "নমুনা যাচাই প্রিভিউ",
+          heroPreviewScore: "৬০% প্রস্তুত",
+          problemHeading: "সমস্যা",
+          prob1Title: "জটিল ও দীর্ঘ দরপত্র বিজ্ঞপ্তি",
+          prob1Body: "গুরুত্বপূর্ণ তারিখ, বিড সিকিউরিটির পরিমাণ এবং সংযুক্তির তালিকা বাংলা ও ইংরেজি দীর্ঘ পাতায় ছড়িয়ে থাকে।",
+          prob2Title: "শেষ মুহূর্তে হাতে-কলমে যাচাই",
+          prob2Body: "ছোট দলগুলো শেষ সময়ের ঠিক আগে ট্রেড লাইসেন্স, টিআইএন, ভ্যাট ও অভিজ্ঞতার সনদ হাতে-কলমে মিলিয়ে দেখে।",
+          prob3Title: "কাগজপত্রের ভুলে দরপত্র বাতিল",
+          prob3Body: "একটি অনুপস্থিত বা অস্পষ্ট সংযুক্তির কারণে প্রতিযোগিতামূলক দরপত্রও বাতিল হয়ে যেতে পারে।",
+          howItWorksHeading: "কীভাবে কাজ করে",
+          how1Body: "দরপত্রের পিডিএফ বা বিজ্ঞপ্তির স্পষ্ট ছবি যুক্ত করুন।",
+          how2Body: "প্রাপ্ত শর্তাবলি যাচাই করুন এবং অনিশ্চিত তথ্য সম্পাদনা করুন।",
+          how3Body: "কোন সনদগুলো পাওয়া গেছে, অনিশ্চিত বা বাকি আছে তা দেখুন।",
+          how4Body: "জমা দেওয়ার আগে প্রস্তুতির একটি স্পষ্ট সারসংক্ষেপ পান।",
+          featuresHeading: "বৈশিষ্ট্যসমূহ",
+          feat1Title: "নথি পাঠ",
+          feat1Body: "বাংলা বা ইংরেজি দরপত্র বিজ্ঞপ্তি দ্রুত পড়ে নেয়।",
+          feat2Title: "মূল তথ্য সংগ্রহ",
+          feat2Body: "টেন্ডার আইডি, ক্রয়কারী সংস্থা, শেষ তারিখ, পরিমাণ ও বিড সিকিউরিটি আলাদা করে।",
+          feat3Title: "চেকলিস্ট যাচাই",
+          feat3Body: "প্রয়োজনীয় সরবরাহকারী কাগজপত্রের সাথে আপনার নথি মিলিয়ে দেখে।",
+          feat4Title: "নির্ভরযোগ্যতা নির্দেশক",
+          feat4Body: "অনিশ্চিত মানগুলো চিহ্নিত করে যাতে আপনি যাচাই ও সম্পাদনা করতে পারেন।",
+          feat5Title: "ছবি তোলার সুবিধা (পরিকল্পিত)",
+          feat5Body: "মাঠপর্যায়ের সরবরাহকারীদের জন্য ঝাপসা ছবি সতর্কতাসহ ক্যামেরা সুবিধা পরিকল্পিত রয়েছে।",
+          feat6Title: "রিপোর্ট ডাউনলোড",
+          feat6Body: "জমা দেওয়ার আগে প্রতিটি ঘাটতির সহজ করণীয় সারসংক্ষেপ তৈরি করে।",
+          sdgHeading: "SDG 9.3-এ সহায়তা",
+          sdgBody: "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা ৯.৩-এর লক্ষ্য হলো ক্ষুদ্র উদ্যোক্তাদের বাজার ও ভ্যালু চেইনে প্রবেশাধিকার বাড়ানো। বাংলাদেশের ক্ষুদ্র সরবরাহকারীদের কাগজপত্রের ভুল এড়াতে সহায়তা করলে সরকারি ক্রয় আরও ন্যায্য ও সহজলভ্য হয়।",
+          honestNote: "রাউন্ড ১ প্রোটোটাইপ। সব তথ্য কাল্পনিক। কোনো পাইলট পরিচালিত হয়নি, তাই আমরা কোনো ফলাফল দাবি করছি না।",
+          mitLicense: "MIT লাইসেন্স",
+          history: "ইতিহাস",
+          historyTitle: "পূর্বের যাচাইসমূহ",
+          closeBtn: "বন্ধ করুন",
+          hist1Title: "e-GP/2026/RHD-08411 — সড়ক মেরামত সামগ্রী",
+          hist1Date: "যাচাইকৃত: ২৮ এপ্রিল ২০২৬",
+          hist2Title: "e-GP/2026/DPHE-05190 — নলকূপ সরবরাহ",
+          hist2Date: "যাচাইকৃত: ১৯ এপ্রিল ২০২৬",
+          hist3Title: "e-GP/2026/PWD-03924 — স্কুল আসবাবপত্র লট ২",
+          hist3Date: "যাচাইকৃত: ০৪ এপ্রিল ২০২৬",
+          ready100: "১০০% প্রস্তুত",
+          ready80: "৮০% প্রস্তুত",
+          ready40: "৪০% প্রস্তুত",
+          num1: "১",
+          num2: "২",
+          num3: "৩",
+          num4: "৪",
+          stepUpload: "আপলোড",
+          stepReview: "পর্যালোচনা",
+          stepChecklist: "চেকলিস্ট",
+          stepReport: "রিপোর্ট",
+          back: "পিছনে",
+          uploadHeadline: "জমা দেওয়ার আগে আপনার টেন্ডারের কাগজপত্র যাচাই করুন",
+          dropHint: "পিডিএফ, JPG, PNG বা WebP ফাইল বেছে নিন অথবা এখানে টেনে আনুন (সর্বোচ্চ ১৫ এমবি)।",
+          uploadFileBtn: "ফাইল আপলোড করুন",
+          takePhotoBtn: "ছবি তুলুন",
+          cameraFallbackNote: "মোবাইলে ছবি তুলুন ক্যামেরা খুলবে, আর ডেস্কটপে ছবি বেছে নেওয়ার সুযোগ দেবে।",
+          demoNotAnalyzedNote: "ফাইলটি শুধুমাত্র আপনার ব্রাউজারে নির্বাচন করা হয়েছে। এটি কোনো সার্ভারে পাঠানো বা বিশ্লেষণ করা হয়নি; পরবর্তী ধাপে কাল্পনিক নমুনা তথ্য দেখানো হবে।",
+          startDemoCheckBtn: "নমুনা যাচাই শুরু করুন",
+          clearFileBtn: "ফাইল সরান",
+          useSampleNoticeBtn: "অথবা নমুনা দরপত্র বিজ্ঞপ্তি দিয়ে ডেমো দেখুন",
+          uploadMeta: "পিডিএফ বা ছবি। বাংলা বা ইংরেজি।",
+          uploadFlowLine: "আপলোড, পর্যালোচনা, যাচাই, ডাউনলোড।",
+          privacyLine: "আপনার নথি কারো সাথে শেয়ার করা হয় না।",
+          photoExampleBtn: "ছবি যাচাইয়ের উদাহরণ দেখুন",
+          photoExampleMsg: "এই ছবিটি অনেক ঝাপসা। অনুগ্রহ করে ভালো আলোতে আবার ছবি তুলুন।",
+          errUnsupportedType: "অসমর্থিত ফাইল ধরন। অনুগ্রহ করে PDF, JPG, PNG বা WebP ফাইল নির্বাচন করুন।",
+          errEmptyFile: "এই ফাইলটি খালি (০ বাইট)। অনুগ্রহ করে একটি বৈধ ফাইল নির্বাচন করুন।",
+          errTooLarge: "ফাইলটি অনেক বড় ({size})। অনুগ্রহ করে ১৫ এমবি-র কম আকারের ফাইল বেছে নিন।",
+          fileSelectedTitle: "নির্বাচিত ফাইল: {name}",
+          fileSelectedMeta: "ধরন: {type} · আকার: {size} · উৎস: {source}",
+          sourcePicker: "ফাইল নির্বাচক",
+          sourceDrop: "ড্র্যাগ ও ড্রপ",
+          sourceCamera: "ক্যামেরা / ছবি আপলোড",
+          sampleSourceLabel: "কাল্পনিক নমুনা দরপত্র বিজ্ঞপ্তি (কোনো ফাইল নির্বাচিত নয়)",
+          readingHeading: "আপনার নথি পড়া হচ্ছে...",
+          readingSub: "ডেমোর জন্য কাল্পনিক নমুনা দরপত্রের তথ্য ও চেকলিস্ট প্রস্তুত করা হচ্ছে।",
+          readingDisclaimer: "ডেমো মোড: এখানে কোনো আসল OCR, AI বা সার্ভার আপলোড চলছে না।",
+          reviewHeading: "প্রাপ্ত তথ্য যাচাই করুন",
+          docPreviewLabel: "কাল্পনিক নমুনা দরপত্র বিজ্ঞপ্তি",
+          demoReviewFileBanner: "নির্বাচিত ফাইল: {name} ({size}) — বিশ্লেষণ করা হয়নি; নিচে কাল্পনিক নমুনা বিজ্ঞপ্তি দেখানো হয়েছে।",
+          demoReviewSampleBanner: "ডেমোর জন্য কাল্পনিক নমুনা দরপত্র বিজ্ঞপ্তি দেখানো হচ্ছে।",
+          noticeOrg: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+          noticeMemo: "স্মারক নং: ৪৬.০২.০০০০.০০০.১৪.০২৬.২৬-১০৪৮ · পদ্ধতি: OTM (জাতীয় ই-জিপি)",
+          noticeTitle: "দরপত্র আহ্বান বিজ্ঞপ্তি (IFT) — অফিস ও মাঠ সরঞ্জাম",
+          noticeEntityVal: "স্থানীয় সরকার প্রকৌশল অধিদপ্তর (LGED)",
+          noticeDeadlineKey: "জমা দেওয়ার শেষ সময়",
+          noticeReqTitle: "সরবরাহকারীর প্রয়োজনীয় কাগজপত্র",
+          noticeReqBody: "২০২৫–২৬ অর্থবছরের বৈধ ট্রেড লাইসেন্স, ই-টিআইএন সনদ, ভ্যাট / বিন নিবন্ধন (মূসক-২.৩), বিড সিকিউরিটি রসিদ এবং পূর্বে সরবরাহের অন্তত একটি অভিজ্ঞতার সনদ।",
+          reviewPanelTitle: "এই টেন্ডারের জন্য প্রয়োজনীয়",
+          reviewSubnote: "নমুনা ডেমো তথ্য — এগোনোর আগে যেকোনো ঘরে ক্লিক করে সম্পাদনা করুন।",
+          confLegendTitle: "নির্ভরযোগ্যতা নির্দেশিকা:",
+          confLegendBody: "উচ্চ = স্পষ্টভাবে মিলেছে · মাঝারি = তারিখ/তথ্য যাচাই করুন · নিম্ন = অস্পষ্ট স্ক্যান, সতর্কতার সাথে নিশ্চিত করুন।",
+          fieldTenderId: "টেন্ডার আইডি",
+          fieldEntity: "ক্রয়কারী সংস্থা",
+          fieldDeadline: "শেষ সময়",
+          fieldAmount: "প্রাক্কলিত মূল্য",
+          fieldBidSec: "বিড সিকিউরিটি",
+          confHigh: "উচ্চ",
+          confMedium: "মাঝারি",
+          confLow: "নিম্ন",
+          pleaseCheck: "অনুগ্রহ করে যাচাই করুন",
+          editHintMedium: "মাঝারি নির্ভরযোগ্যতা — তারিখ ও সময় যাচাই করুন, সম্পাদনা করতে ক্লিক করুন",
+          editHintLow: "নিম্ন নির্ভরযোগ্যতা — সঠিক পরিমাণ ও পে-অর্ডার ধরন নিশ্চিত করুন, সম্পাদনা করতে ক্লিক করুন",
+          errEmptyFields: "এগোনোর আগে অনুগ্রহ করে দরপত্রের সব তথ্য পূরণ করুন।",
+          confirmFieldsBtn: "তথ্য নিশ্চিত করুন",
+          checklistHeading: "আপনার নথিতে যা পাওয়া গেছে",
+          legendFound: "নথিটি পাওয়া গেছে এবং দরপত্রের সাথে জমা দেওয়ার জন্য প্রস্তুত।",
+          legendUnsure: "আংশিকভাবে মিলেছে বা অস্পষ্ট স্ক্যান — জমা দেওয়ার আগে যাচাই করুন।",
+          legendMissing: "টেন্ডারের জন্য আবশ্যক, তবে আপনার কাগজপত্রে এখনো পাওয়া যায়নি।",
+          checklistHelper: "কাল্পনিক নমুনা চেকলিস্ট। প্রস্তুতি ও রিপোর্ট কীভাবে পরিবর্তিত হয় তা দেখতে যেকোনো আইটেমের অবস্থা পরিবর্তন করুন।",
+          itemTrade: "ট্রেড লাইসেন্স",
+          itemTin: "টিআইএন সনদ",
+          itemVat: "ভ্যাট নিবন্ধন",
+          itemBidSec: "বিড সিকিউরিটি",
+          itemExp: "অভিজ্ঞতার সনদ",
+          statusFound: "পাওয়া গেছে",
+          statusUnsure: "নিশ্চিত নয়",
+          statusMissing: "পাওয়া যায়নি",
+          hintTrade: "আপনার প্রতিষ্ঠানের নামের সাথে মিল রেখে ২০২৫–২৬ অর্থবছরের হালনাগাদ সিটি কর্পোরেশন বা পৌরসভা ট্রেড লাইসেন্সের স্পষ্ট কপি যুক্ত করুন।",
+          hintTin: "১২-অঙ্কের টিআইএন ও করদাতার নাম স্পষ্টভাবে পড়া যায় এমন ই-টিআইএন সনদ সংযুক্ত করুন।",
+          hintVat: "ইস্যুর তথ্যসহ ১৩-অঙ্কের ভ্যাট/বিন নিবন্ধন সনদ (মূসক-২.৩) স্পষ্টভাবে দৃশ্যমান কপি যুক্ত করুন।",
+          hintBidSec: "জমা দেওয়ার আগে ক্রয়কারী সংস্থার অনুকূলে {bidSec}-এর স্ক্যান করা পে-অর্ডার বা ব্যাংক গ্যারান্টি সংযুক্ত করুন।",
+          hintExp: "টেন্ডারের ন্যূনতম মূল্যের শর্ত পূরণ করে এমন অনুরূপ সরবরাহ কাজের স্বাক্ষরিত সমাপ্তি সনদ আপলোড করুন।",
+          continueReportBtn: "রিপোর্টে যান",
+          reportHeading: "টেন্ডার যাচাইয়ের রিপোর্ট",
+          verdictReady: "জমা দেওয়ার জন্য প্রস্তুত",
+          verdictReview: "জমা দেওয়ার আগে যাচাই প্রয়োজন",
+          verdictIncomplete: "জমা দেওয়ার আগে সংশোধন আবশ্যক",
+          metaTenderId: "টেন্ডার আইডি:",
+          metaEntity: "ক্রয়কারী সংস্থা:",
+          metaDeadline: "শেষ সময়:",
+          metaAmount: "প্রাক্কলিত মূল্য:",
+          metaBidSec: "বিড সিকিউরিটি:",
+          metaReadiness: "প্রস্তুতির হার:",
+          metaSourceFile: "নির্বাচিত ফাইল (ডেমো):",
+          metaGeneratedAt: "প্রস্তুতির সময় (লোকাল):",
+          reportIssuesTitle: "যে বিষয়গুলো দেখা প্রয়োজন",
+          reportFoundTitle: "যাচাইকৃত নথিসমূহ",
+          reportNoneFound: "এখনো কোনো নথি পাওয়া গেছে হিসেবে চিহ্নিত নয়।",
+          reportAllClear: "এই ডেমোতে প্রয়োজনীয় সব নথি পাওয়া গেছে হিসেবে চিহ্নিত আছে।",
+          reportDisclaimer: "কাল্পনিক নমুনা তথ্য ও ব্যবহারকারীর সম্পাদনা থেকে তৈরি ডেমো রিপোর্ট। এখানে কোনো আসল OCR বা AI যাচাই করা হয়নি।",
+          downloadReportBtn: "রিপোর্ট ডাউনলোড করুন",
+          printReportBtn: "প্রিন্ট / PDF সংরক্ষণ",
+          checkAnotherBtn: "আরেকটি নথি যাচাই করুন",
+          reportDownloadedMsg: "shotyo-ai-demo-report.txt হিসেবে রিপোর্ট ডাউনলোড হয়েছে (নমুনা ডেমো তথ্য)।"
+        }
+      };
+
+      var currentLang = "en";
+      var currentScreen = 0;
+      var maxReachedStep = 1;
+      var readTimer = null;
+
+      var appState = {
+        selectedFile: null,
+        fields: {
+          tenderId: "e-GP/2026/LGED-10482",
+          entity: "Local Government Engineering Department (LGED)",
+          deadline: "28 December 2026, 2:00 PM",
+          amount: "BDT 24,50,000",
+          bidSecurity: "BDT 65,000 (Pay Order)"
+        },
+        checklist: [
+          { id: "trade", nameKey: "itemTrade", status: "found", hintKey: "hintTrade" },
+          { id: "tin", nameKey: "itemTin", status: "found", hintKey: "hintTin" },
+          { id: "vat", nameKey: "itemVat", status: "unsure", hintKey: "hintVat" },
+          { id: "bidSecurity", nameKey: "itemBidSec", status: "missing", hintKey: "hintBidSec" },
+          { id: "experience", nameKey: "itemExp", status: "missing", hintKey: "hintExp" }
+        ]
+      };
+
+      var demoShell = document.getElementById("demoShell");
+      var screens = {
+        0: document.getElementById("screen0"),
+        1: document.getElementById("screen1"),
+        2: document.getElementById("screen2"),
+        3: document.getElementById("screen3"),
+        4: document.getElementById("screen4"),
+        5: document.getElementById("screen5")
+      };
+
+      var stepItems = document.querySelectorAll(".step-item");
+      var backBtn = document.getElementById("backBtn");
+      var readingFill = document.getElementById("readingFill");
+      var readingFileTag = document.getElementById("readingFileTag");
+
+      var headerDemoBtn = document.getElementById("headerDemoBtn");
+      var historyBtn = document.getElementById("historyBtn");
+      var historyPanel = document.getElementById("historyPanel");
+      var closeHistoryBtn = document.getElementById("closeHistoryBtn");
+
+      var fileInput = document.getElementById("fileInput");
+      var cameraInput = document.getElementById("cameraInput");
+      var dropZone = document.getElementById("dropZone");
+      var uploadErrorBox = document.getElementById("uploadErrorBox");
+      var uploadErrorText = document.getElementById("uploadErrorText");
+      var uploadSuccessBox = document.getElementById("uploadSuccessBox");
+      var uploadSuccessTitle = document.getElementById("uploadSuccessTitle");
+      var uploadSuccessMeta = document.getElementById("uploadSuccessMeta");
+
+      var photoExampleBtn = document.getElementById("photoExampleBtn");
+      var photoExampleCard = document.getElementById("photoExampleCard");
+
+      var reviewFileNote = document.getElementById("reviewFileNote");
+      var localImagePreview = document.getElementById("localImagePreview");
+      var reviewErrorBox = document.getElementById("reviewErrorBox");
+      var reviewErrorText = document.getElementById("reviewErrorText");
+
+      var inputTenderId = document.getElementById("inputTenderId");
+      var inputEntity = document.getElementById("inputEntity");
+      var inputDeadline = document.getElementById("inputDeadline");
+      var inputAmount = document.getElementById("inputAmount");
+      var inputBidSecurity = document.getElementById("inputBidSecurity");
+
+      var checklistScoreText = document.getElementById("checklistScoreText");
+      var checklistAttentionBadge = document.getElementById("checklistAttentionBadge");
+      var checklistProgressBar = document.getElementById("checklistProgressBar");
+      var checklistProgressFill = document.getElementById("checklistProgressFill");
+      var checklistItemsContainer = document.getElementById("checklistItemsContainer");
+
+      var reportSummaryText = document.getElementById("reportSummaryText");
+      var reportVerdictBadge = document.getElementById("reportVerdictBadge");
+      var pillFound = document.getElementById("pillFound");
+      var pillUnsure = document.getElementById("pillUnsure");
+      var pillMissing = document.getElementById("pillMissing");
+      var reportMetaBox = document.getElementById("reportMetaBox");
+      var reportIssuesHeading = document.getElementById("reportIssuesHeading");
+      var reportIssuesList = document.getElementById("reportIssuesList");
+      var reportFoundList = document.getElementById("reportFoundList");
+      var reportActionFeedback = document.getElementById("reportActionFeedback");
+      var reportActionFeedbackText = document.getElementById("reportActionFeedbackText");
+
+      var langEnBtn = document.getElementById("langEnBtn");
+      var langBnBtn = document.getElementById("langBnBtn");
+      var themeToggleBtn = document.getElementById("themeToggleBtn");
+
+      function t(key) {
+        var dict = translations[currentLang] || translations.en;
+        return dict[key] || translations.en[key] || key;
+      }
+
+      function toBnDigits(value) {
+        var digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+        return String(value).replace(/\d/g, function (d) {
+          return digits[Number(d)];
+        });
+      }
+
+      function formatNum(value) {
+        return currentLang === "bn" ? toBnDigits(value) : String(value);
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) {
+          return formatNum(bytes) + (currentLang === "bn" ? " বাইট" : " B");
+        }
+        if (bytes < 1024 * 1024) {
+          return formatNum((bytes / 1024).toFixed(1)) + (currentLang === "bn" ? " কেবি" : " KB");
+        }
+        return formatNum((bytes / (1024 * 1024)).toFixed(2)) + (currentLang === "bn" ? " এমবি" : " MB");
+      }
+
+      function getReadableType(file) {
+        var lower = (file.name || "").toLowerCase();
+        if (file.type === "application/pdf" || lower.endsWith(".pdf")) return "PDF";
+        if (file.type === "image/png" || lower.endsWith(".png")) return "PNG";
+        if (file.type === "image/webp" || lower.endsWith(".webp")) return "WebP";
+        return "JPG";
+      }
+
+      function isAcceptedFile(file) {
+        if (!file) return false;
+        if (ACCEPTED_TYPES.indexOf(file.type) !== -1) return true;
+        var lower = (file.name || "").toLowerCase();
+        return ACCEPTED_EXTS.some(function (ext) {
+          return lower.endsWith(ext);
+        });
+      }
+
+      function revokeFilePreview() {
+        if (appState.selectedFile && appState.selectedFile.previewUrl) {
+          URL.revokeObjectURL(appState.selectedFile.previewUrl);
+        }
+      }
+
+      function clearSelectedFile() {
+        revokeFilePreview();
+        appState.selectedFile = null;
+        fileInput.value = "";
+        cameraInput.value = "";
+        uploadSuccessBox.classList.add("hidden");
+        uploadErrorBox.classList.add("hidden");
+      }
+
+      function renderUploadFeedback() {
+        if (!appState.selectedFile) {
+          uploadSuccessBox.classList.add("hidden");
+          return;
+        }
+        var f = appState.selectedFile;
+        var sourceText = f.sourceKey ? t(f.sourceKey) : t("sourcePicker");
+        uploadSuccessTitle.textContent = t("fileSelectedTitle").replace("{name}", f.name);
+        uploadSuccessMeta.textContent = t("fileSelectedMeta")
+          .replace("{type}", f.typeLabel)
+          .replace("{size}", formatBytes(f.size))
+          .replace("{source}", sourceText);
+        uploadErrorBox.classList.add("hidden");
+        uploadSuccessBox.classList.remove("hidden");
+      }
+
+      function handleFileSelection(file, sourceKey) {
+        uploadErrorBox.classList.add("hidden");
+        if (!file) return;
+
+        if (!isAcceptedFile(file)) {
+          clearSelectedFile();
+          uploadErrorText.textContent = t("errUnsupportedType");
+          uploadErrorBox.classList.remove("hidden");
+          return;
+        }
+
+        if (file.size === 0) {
+          clearSelectedFile();
+          uploadErrorText.textContent = t("errEmptyFile");
+          uploadErrorBox.classList.remove("hidden");
+          return;
+        }
+
+        if (file.size > MAX_FILE_BYTES) {
+          var tooBigSize = formatBytes(file.size);
+          clearSelectedFile();
+          uploadErrorText.textContent = t("errTooLarge").replace("{size}", tooBigSize);
+          uploadErrorBox.classList.remove("hidden");
+          return;
+        }
+
+        revokeFilePreview();
+        var typeLabel = getReadableType(file);
+        var isImage = typeLabel !== "PDF";
+        appState.selectedFile = {
+          name: file.name,
+          size: file.size,
+          typeLabel: typeLabel,
+          sourceKey: sourceKey,
+          previewUrl: isImage ? URL.createObjectURL(file) : null
+        };
+        renderUploadFeedback();
+      }
+
+      function syncFieldsFromInputs() {
+        appState.fields.tenderId = inputTenderId.value.trim();
+        appState.fields.entity = inputEntity.value.trim();
+        appState.fields.deadline = inputDeadline.value.trim();
+        appState.fields.amount = inputAmount.value.trim();
+        appState.fields.bidSecurity = inputBidSecurity.value.trim();
+      }
+
+      function getItemHint(item) {
+        var text = t(item.hintKey);
+        if (item.id === "bidSecurity") {
+          var bidVal = appState.fields.bidSecurity || "BDT 65,000";
+          text = text.replace("{bidSec}", bidVal);
+        }
+        return text;
+      }
+
+      function getChecklistStats() {
+        var found = 0;
+        var unsure = 0;
+        var missing = 0;
+        appState.checklist.forEach(function (item) {
+          if (item.status === "found") found += 1;
+          else if (item.status === "unsure") unsure += 1;
+          else missing += 1;
+        });
+        var total = appState.checklist.length;
+        var percent = Math.round(((found + unsure * 0.5) / total) * 100);
+        return {
+          found: found,
+          unsure: unsure,
+          missing: missing,
+          attention: unsure + missing,
+          total: total,
+          percent: percent
+        };
+      }
+
+      function getStatusBadgeClass(status) {
+        if (status === "found") return "badge badge-green";
+        if (status === "unsure") return "badge badge-orange";
+        return "badge badge-red";
+      }
+
+      function getStatusLabel(status) {
+        if (status === "found") return t("statusFound");
+        if (status === "unsure") return t("statusUnsure");
+        return t("statusMissing");
+      }
+
+      function renderReviewContext() {
+        if (appState.selectedFile) {
+          reviewFileNote.textContent = t("demoReviewFileBanner")
+            .replace("{name}", appState.selectedFile.name)
+            .replace("{size}", formatBytes(appState.selectedFile.size));
+          localImagePreview.alt = t("previewAlt");
+          if (appState.selectedFile.previewUrl) {
+            localImagePreview.src = appState.selectedFile.previewUrl;
+            localImagePreview.classList.remove("hidden");
+          } else {
+            localImagePreview.classList.add("hidden");
+            localImagePreview.removeAttribute("src");
+          }
+        } else {
+          reviewFileNote.textContent = t("demoReviewSampleBanner");
+          localImagePreview.classList.add("hidden");
+          localImagePreview.removeAttribute("src");
+        }
+      }
+
+      function renderChecklist() {
+        var stats = getChecklistStats();
+        checklistScoreText.textContent = currentLang === "bn"
+          ? formatNum(stats.percent) + "% প্রস্তুত"
+          : stats.percent + "% ready";
+
+        checklistAttentionBadge.textContent = currentLang === "bn"
+          ? formatNum(stats.total) + "টির মধ্যে " + formatNum(stats.attention) + "টি দেখা প্রয়োজন"
+          : stats.attention + " of " + stats.total + " need attention";
+        checklistAttentionBadge.className = stats.attention === 0 ? "badge badge-green" : "badge badge-orange";
+
+        checklistProgressBar.setAttribute("aria-valuenow", String(stats.percent));
+        checklistProgressFill.style.width = stats.percent + "%";
+
+        checklistItemsContainer.innerHTML = "";
+        appState.checklist.forEach(function (item) {
+          var card = document.createElement("div");
+          card.className = "check-item";
+
+          var row = document.createElement("div");
+          row.className = "check-item-row";
+
+          var nameEl = document.createElement("span");
+          nameEl.className = "check-item-name";
+          nameEl.textContent = t(item.nameKey);
+
+          var controls = document.createElement("div");
+          controls.className = "check-item-controls";
+
+          var badge = document.createElement("span");
+          badge.className = getStatusBadgeClass(item.status);
+          badge.textContent = getStatusLabel(item.status);
+
+          var select = document.createElement("select");
+          select.className = "status-select";
+          select.setAttribute("aria-label", t(item.nameKey));
+
+          ["found", "unsure", "missing"].forEach(function (optVal) {
+            var opt = document.createElement("option");
+            opt.value = optVal;
+            opt.textContent = getStatusLabel(optVal);
+            if (item.status === optVal) opt.selected = true;
+            select.appendChild(opt);
+          });
+
+          select.addEventListener("change", function () {
+            item.status = select.value;
+            renderChecklist();
+            renderReport();
+          });
+
+          controls.appendChild(badge);
+          controls.appendChild(select);
+          row.appendChild(nameEl);
+          row.appendChild(controls);
+          card.appendChild(row);
+
+          if (item.status !== "found") {
+            var hintEl = document.createElement("div");
+            hintEl.className = "check-item-hint";
+            hintEl.textContent = getItemHint(item);
+            card.appendChild(hintEl);
+          }
+
+          checklistItemsContainer.appendChild(card);
+        });
+      }
+
+      function renderReport() {
+        syncFieldsFromInputs();
+        var stats = getChecklistStats();
+
+        if (stats.percent === 100) {
+          reportVerdictBadge.className = "badge badge-green";
+          reportVerdictBadge.textContent = t("verdictReady");
+        } else if (stats.missing === 0) {
+          reportVerdictBadge.className = "badge badge-orange";
+          reportVerdictBadge.textContent = t("verdictReview");
+        } else {
+          reportVerdictBadge.className = "badge badge-red";
+          reportVerdictBadge.textContent = t("verdictIncomplete");
+        }
+
+        if (currentLang === "bn") {
+          reportSummaryText.textContent =
+            formatNum(stats.found) + "টি পাওয়া গেছে, " +
+            formatNum(stats.unsure) + "টি নিশ্চিত নয়, " +
+            formatNum(stats.missing) + "টি পাওয়া যায়নি";
+          pillFound.textContent = formatNum(stats.found) + "টি পাওয়া গেছে";
+          pillUnsure.textContent = formatNum(stats.unsure) + "টি নিশ্চিত নয়";
+          pillMissing.textContent = formatNum(stats.missing) + "টি পাওয়া যায়নি";
+        } else {
+          reportSummaryText.textContent =
+            stats.found + " found, " +
+            stats.unsure + " unsure, " +
+            stats.missing + " missing";
+          pillFound.textContent = stats.found + " found";
+          pillUnsure.textContent = stats.unsure + " unsure";
+          pillMissing.textContent = stats.missing + " missing";
+        }
+
+        reportMetaBox.innerHTML = "";
+        var nowStr = new Date().toLocaleString(currentLang === "bn" ? "bn-BD" : "en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        var rows = [
+          { label: t("metaReadiness"), value: currentLang === "bn" ? formatNum(stats.percent) + "%" : stats.percent + "%" },
+          { label: t("metaTenderId"), value: appState.fields.tenderId },
+          { label: t("metaEntity"), value: appState.fields.entity },
+          { label: t("metaDeadline"), value: appState.fields.deadline },
+          { label: t("metaAmount"), value: appState.fields.amount },
+          { label: t("metaBidSec"), value: appState.fields.bidSecurity },
+          { label: t("metaGeneratedAt"), value: nowStr }
+        ];
+        if (appState.selectedFile) {
+          rows.push({
+            label: t("metaSourceFile"),
+            value: appState.selectedFile.name + " (" + formatBytes(appState.selectedFile.size) + ")"
+          });
+        }
+
+        rows.forEach(function (r) {
+          var div = document.createElement("div");
+          var strong = document.createElement("strong");
+          strong.textContent = r.label + " ";
+          div.appendChild(strong);
+          div.appendChild(document.createTextNode(r.value));
+          reportMetaBox.appendChild(div);
+        });
+
+        var attentionItems = appState.checklist.filter(function (item) {
+          return item.status !== "found";
+        });
+        var foundItems = appState.checklist.filter(function (item) {
+          return item.status === "found";
+        });
+
+        reportIssuesList.innerHTML = "";
+        if (attentionItems.length === 0) {
+          reportIssuesHeading.classList.add("hidden");
+          var okCard = document.createElement("div");
+          okCard.className = "status-banner is-success";
+          var okText = document.createElement("div");
+          okText.className = "status-banner-title";
+          okText.textContent = t("reportAllClear");
+          okCard.appendChild(okText);
+          reportIssuesList.appendChild(okCard);
+        } else {
+          reportIssuesHeading.classList.remove("hidden");
+          attentionItems.forEach(function (item) {
+            var card = document.createElement("div");
+            card.className = "report-issue-card";
+
+            var row = document.createElement("div");
+            row.className = "check-item-row";
+
+            var nameEl = document.createElement("span");
+            nameEl.className = "check-item-name";
+            nameEl.textContent = t(item.nameKey);
+
+            var badge = document.createElement("span");
+            badge.className = getStatusBadgeClass(item.status);
+            badge.textContent = getStatusLabel(item.status);
+
+            var hintEl = document.createElement("div");
+            hintEl.className = "check-item-hint";
+            hintEl.textContent = getItemHint(item);
+
+            row.appendChild(nameEl);
+            row.appendChild(badge);
+            card.appendChild(row);
+            card.appendChild(hintEl);
+            reportIssuesList.appendChild(card);
+          });
+        }
+
+        reportFoundList.innerHTML = "";
+        if (foundItems.length === 0) {
+          var noneP = document.createElement("p");
+          noneP.className = "report-empty-note";
+          noneP.textContent = t("reportNoneFound");
+          reportFoundList.appendChild(noneP);
+        } else {
+          foundItems.forEach(function (item) {
+            var card = document.createElement("div");
+            card.className = "report-issue-card";
+
+            var row = document.createElement("div");
+            row.className = "check-item-row";
+
+            var nameEl = document.createElement("span");
+            nameEl.className = "check-item-name";
+            nameEl.textContent = t(item.nameKey);
+
+            var badge = document.createElement("span");
+            badge.className = "badge badge-green";
+            badge.textContent = getStatusLabel("found");
+
+            row.appendChild(nameEl);
+            row.appendChild(badge);
+            card.appendChild(row);
+            reportFoundList.appendChild(card);
+          });
+        }
+      }
+
+      function buildPlainTextReport() {
+        syncFieldsFromInputs();
+        var stats = getChecklistStats();
+        var lines = [
+          currentLang === "bn" ? "Shotyo AI — ডেমো টেন্ডার যাচাই রিপোর্ট" : "SHOTYO AI — DEMO TENDER CHECK REPORT",
+          t("reportDisclaimer"),
+          "------------------------------------------------------------",
+          t("metaReadiness") + " " + formatNum(stats.percent) + "% (" + reportSummaryText.textContent + ")",
+          t("metaSourceFile") + " " + (appState.selectedFile ? appState.selectedFile.name + " (" + appState.selectedFile.typeLabel + ")" : t("sampleSourceLabel")),
+          "",
+          t("reviewPanelTitle").toUpperCase() + ":",
+          "- " + t("metaTenderId") + " " + appState.fields.tenderId,
+          "- " + t("metaEntity") + " " + appState.fields.entity,
+          "- " + t("metaDeadline") + " " + appState.fields.deadline,
+          "- " + t("metaAmount") + " " + appState.fields.amount,
+          "- " + t("metaBidSec") + " " + appState.fields.bidSecurity,
+          "",
+          t("checklistHeading").toUpperCase() + ":"
+        ];
+
+        appState.checklist.forEach(function (item) {
+          var line = "- [" + getStatusLabel(item.status) + "] " + t(item.nameKey);
+          if (item.status !== "found") {
+            line += " — " + getItemHint(item);
+          }
+          lines.push(line);
+        });
+
+        return "\uFEFF" + lines.join("\n");
+      }
+
+      function clearReadingTimer() {
+        if (readTimer !== null) {
+          clearTimeout(readTimer);
+          readTimer = null;
+        }
+        readingFill.classList.remove("is-running");
+      }
+
+      function getStepForScreen(screenNum) {
+        if (screenNum === 3) return 2;
+        if (screenNum === 4) return 3;
+        if (screenNum === 5) return 4;
+        return 1;
+      }
+
+      function updateProgressStrip(screenNum) {
+        var activeStep = getStepForScreen(screenNum);
+        if (activeStep > maxReachedStep) {
+          maxReachedStep = activeStep;
+        }
+
+        stepItems.forEach(function (item) {
+          var stepNum = Number(item.getAttribute("data-step"));
+          item.classList.remove("is-active", "is-done", "is-clickable");
+          item.removeAttribute("aria-current");
+          if (stepNum < activeStep) {
+            item.classList.add("is-done", "is-clickable");
+            item.disabled = false;
+          } else if (stepNum === activeStep) {
+            item.classList.add("is-active");
+            item.setAttribute("aria-current", "step");
+            item.disabled = true;
+          } else if (stepNum <= maxReachedStep) {
+            item.classList.add("is-clickable");
+            item.disabled = false;
+          } else {
+            item.disabled = true;
+          }
+        });
+      }
+
+      function showScreen(screenNum, moveFocus) {
+        clearReadingTimer();
+        currentScreen = screenNum;
+
+        var isLanding = screenNum === 0;
+        demoShell.classList.toggle("hidden", isLanding);
+        headerDemoBtn.classList.toggle("hidden", !isLanding);
+        historyBtn.classList.toggle("hidden", isLanding);
+
+        Object.keys(screens).forEach(function (key) {
+          if (Number(key) === screenNum) {
+            screens[key].classList.remove("hidden");
+          } else {
+            screens[key].classList.add("hidden");
+          }
+        });
+
+        if (isLanding) {
+          historyPanel.classList.add("hidden");
+          historyBtn.setAttribute("aria-expanded", "false");
+        } else {
+          updateProgressStrip(screenNum);
+        }
+
+        if (screenNum === 2) {
+          readingFileTag.textContent = appState.selectedFile
+            ? appState.selectedFile.name + " (" + formatBytes(appState.selectedFile.size) + ")"
+            : t("sampleSourceLabel");
+          void readingFill.offsetWidth;
+          readingFill.classList.add("is-running");
+          readTimer = setTimeout(function () {
+            readTimer = null;
+            showScreen(3, true);
+          }, 2000);
+        }
+
+        if (screenNum === 3) {
+          reviewErrorBox.classList.add("hidden");
+          renderReviewContext();
+        }
+
+        if (screenNum === 4) {
+          renderChecklist();
+        }
+
+        if (screenNum === 5) {
+          reportActionFeedback.classList.add("hidden");
+          renderReport();
+        }
+
+        window.scrollTo(0, 0);
+
+        if (moveFocus) {
+          var heading = screens[screenNum].querySelector("h1.page-heading");
+          if (heading) {
+            heading.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang === "bn" ? "bn" : "en";
+        var dict = translations[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.docTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-aria");
+          if (dict[key]) {
+            el.setAttribute("aria-label", dict[key]);
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-title");
+          if (dict[key]) {
+            el.setAttribute("title", dict[key]);
+          }
+        });
+
+        var isBn = currentLang === "bn";
+        langEnBtn.classList.toggle("is-active", !isBn);
+        langEnBtn.setAttribute("aria-pressed", String(!isBn));
+        langBnBtn.classList.toggle("is-active", isBn);
+        langBnBtn.setAttribute("aria-pressed", String(isBn));
+
+        renderUploadFeedback();
+        renderReviewContext();
+        renderChecklist();
+        renderReport();
+      }
+
+      // Theme toggle
+      themeToggleBtn.addEventListener("click", function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtn.setAttribute("aria-pressed", "false");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtn.setAttribute("aria-pressed", "true");
+        }
+      });
+
+      // Landing & navigation handlers
+      document.getElementById("brandHomeBtn").addEventListener("click", function () {
+        showScreen(0, true);
+      });
+
+      headerDemoBtn.addEventListener("click", function () {
+        showScreen(1, true);
+      });
+
+      document.getElementById("heroDemoBtn").addEventListener("click", function () {
+        showScreen(1, true);
+      });
+
+      // Step strip navigation for visited steps
+      stepItems.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var step = Number(btn.getAttribute("data-step"));
+          if (step > maxReachedStep) return;
+          if (step === 1) showScreen(1, true);
+          else if (step === 2) showScreen(3, true);
+          else if (step === 3) showScreen(4, true);
+          else if (step === 4) showScreen(5, true);
+        });
+      });
+
+      // Real file upload & camera input handlers
+      document.getElementById("uploadFileBtn").addEventListener("click", function () {
+        fileInput.click();
+      });
+
+      document.getElementById("takePhotoBtn").addEventListener("click", function () {
+        cameraInput.click();
+      });
+
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) {
+          handleFileSelection(fileInput.files[0], "sourcePicker");
+        }
+      });
+
+      cameraInput.addEventListener("change", function () {
+        if (cameraInput.files && cameraInput.files[0]) {
+          handleFileSelection(cameraInput.files[0], "sourceCamera");
+        }
+      });
+
+      ["dragenter", "dragover"].forEach(function (evtName) {
+        dropZone.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          dropZone.classList.add("is-dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(function (evtName) {
+        dropZone.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          dropZone.classList.remove("is-dragover");
+        });
+      });
+
+      dropZone.addEventListener("drop", function (e) {
+        var files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) {
+          handleFileSelection(files[0], "sourceDrop");
+        }
+      });
+
+      document.getElementById("startDemoCheckBtn").addEventListener("click", function () {
+        showScreen(2, true);
+      });
+
+      document.getElementById("clearFileBtn").addEventListener("click", function () {
+        clearSelectedFile();
+      });
+
+      document.getElementById("useSampleNoticeBtn").addEventListener("click", function () {
+        clearSelectedFile();
+        showScreen(2, true);
+      });
+
+      // Review validation & confirmation
+      document.getElementById("confirmFieldsBtn").addEventListener("click", function () {
+        var requiredInputs = [inputTenderId, inputEntity, inputDeadline, inputAmount, inputBidSecurity];
+        var firstInvalid = null;
+
+        requiredInputs.forEach(function (inp) {
+          var card = inp.closest(".field-card");
+          var empty = inp.value.trim() === "";
+          if (card) card.classList.toggle("has-error", empty);
+          if (empty && !firstInvalid) firstInvalid = inp;
+        });
+
+        if (firstInvalid) {
+          reviewErrorText.textContent = t("errEmptyFields");
+          reviewErrorBox.classList.remove("hidden");
+          firstInvalid.focus();
+          return;
+        }
+
+        reviewErrorBox.classList.add("hidden");
+        syncFieldsFromInputs();
+        showScreen(4, true);
+      });
+
+      [inputTenderId, inputEntity, inputDeadline, inputAmount, inputBidSecurity].forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          var card = inp.closest(".field-card");
+          if (card && inp.value.trim() !== "") {
+            card.classList.remove("has-error");
+          }
+          syncFieldsFromInputs();
+        });
+      });
+
+      document.getElementById("continueReportBtn").addEventListener("click", function () {
+        showScreen(5, true);
+      });
+
+      document.getElementById("checkAnotherBtn").addEventListener("click", function () {
+        clearSelectedFile();
+        showScreen(1, true);
+      });
+
+      // Client-side downloadable & printable report
+      document.getElementById("downloadReportBtn").addEventListener("click", function () {
+        var content = buildPlainTextReport();
+        var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "shotyo-ai-demo-report.txt";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        reportActionFeedbackText.textContent = t("reportDownloadedMsg");
+        reportActionFeedback.classList.remove("hidden");
+      });
+
+      document.getElementById("printReportBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      backBtn.addEventListener("click", function () {
+        if (currentScreen === 1) {
+          showScreen(0, true);
+        } else if (currentScreen === 2 || currentScreen === 3) {
+          showScreen(1, true);
+        } else if (currentScreen === 4) {
+          showScreen(3, true);
+        } else if (currentScreen === 5) {
+          showScreen(4, true);
+        }
+      });
+
+      // History toggle & Escape key dismissal
+      historyBtn.addEventListener("click", function () {
+        var isHidden = historyPanel.classList.toggle("hidden");
+        historyBtn.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      closeHistoryBtn.addEventListener("click", function () {
+        historyPanel.classList.add("hidden");
+        historyBtn.setAttribute("aria-expanded", "false");
+        historyBtn.focus();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !historyPanel.classList.contains("hidden")) {
+          historyPanel.classList.add("hidden");
+          historyBtn.setAttribute("aria-expanded", "false");
+          historyBtn.focus();
+        }
+      });
+
+      // Inline blurry photo example toggle
+      photoExampleBtn.addEventListener("click", function () {
+        var isHidden = photoExampleCard.classList.toggle("hidden");
+        photoExampleBtn.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      // Clicking anywhere on an editable field card focuses its input
+      document.querySelectorAll("[data-edit-target]").forEach(function (card) {
+        card.addEventListener("click", function () {
+          var target = document.getElementById(card.getAttribute("data-edit-target"));
+          if (target) {
+            target.focus();
+          }
+        });
+      });
+
+      // Language toggle
+      langEnBtn.addEventListener("click", function () {
+        setLanguage("en");
+      });
+
+      langBnBtn.addEventListener("click", function () {
+        setLanguage("bn");
+      });
+
+      // Initial dynamic render
+      renderChecklist();
+      renderReport();
+    })();
+  </script>
+</body>
+</html>
