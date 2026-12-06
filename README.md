@@ -50,11 +50,15 @@ The current prototype demonstrates the following workflow:
 
 - **Google Antigravity** – Used as an AI-assisted development environment to help build, refine, and test the frontend prototype.
 
-### Video Production
+###Video Production
 
-The project presentation video was edited using **Clipdio**, an online video editor, for basic trimming and editing.
+The project demonstration video was produced using the following tools:
 
-The video was prepared for the Aethermind 2026 National Innovation Challenge submission.
+OBS Studio: Used to record the Shotyo AI prototype and its user interface.
+
+Clideo.com: Online video editor used for trimming and basic video editing.
+
+The final presentation video was prepared for the Aethermind 2026 National Innovation Challenge submission.
 
 ## 🧪 Current Prototype Scope
 
