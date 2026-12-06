@@ -50,6 +50,12 @@ The current prototype demonstrates the following workflow:
 
 - **Google Antigravity** – Used as an AI-assisted development environment to help build, refine, and test the frontend prototype.
 
+### Video Production
+
+The project presentation video was edited using **Clipdio**, an online video editor, for basic trimming and editing.
+
+The video was prepared for the Aethermind 2026 National Innovation Challenge submission.
+
 ## 🧪 Current Prototype Scope
 
 This repository contains the Round 1 static frontend prototype.
