@@ -50,7 +50,7 @@ The current prototype demonstrates the following workflow:
 
 - **Google Antigravity** – Used as an AI-assisted development environment to help build, refine, and test the frontend prototype.
 
-###Video Production
+### Video Production
 
 The project demonstration video was produced using the following tools:
 
